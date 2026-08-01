@@ -1041,7 +1041,7 @@ function mapWPSiteSettings(record: WPACFOptionsRecord): SiteSettings {
       },
       body: {
         en: readString(acf.about_body_en) || "ChinaHack helps students optimize their applications and scholarship strategy.",
-        vi: readString(acf.about_body_vi) || "ChinaHack hỗ trợ học viên tối ưu hồ sơ và chiến lược học bổng.",
+        vi: readString(acf.about_body_vi) || "ChinaHack là một Mentorship & Academic Consulting Organization đồng hành cùng học viên trong việc xây dựng chiến lược học thuật và tối ưu hóa cơ hội ứng tuyển học bổng du học Trung Quốc.\n\nChúng tôi tin rằng không có một bộ hồ sơ mạnh chung cho tất cả mọi người. Mỗi hành trình đều cần một chiến lược phù hợp với năng lực, mục tiêu và định hướng riêng.\n\nTại ChinaHack, mỗi học viên được đồng hành theo mô hình 1 Mentor chính và các Cố vấn học thuật, với những vai trò chuyên môn khác nhau trong suốt quá trình mentoring. Đội ngũ mentor chính hiện đều là Nghiên cứu sinh Tiến sĩ với nền tảng học thuật đa dạng trong các lĩnh vực như Kinh tế, Giáo dục Hán ngữ, Truyền thông, AI, Computer Science và Kỹ thuật.\n\nChinaHack được vận hành ở quy mô công ty với cam kết về sự chuyên nghiệp, minh bạch và một hành trình mentoring bền vững cho cả học viên và mentor.",
         zh: readString(acf.about_body_zh) || "ChinaHack 帮助学生优化申请和奖学金策略。",
       },
       highlightQuote: {
