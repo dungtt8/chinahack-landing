@@ -1,0 +1,91 @@
+[
+    {
+        "key": "group_why_choose_fields",
+        "title": "Why Choose Item Fields",
+        "fields": [
+            {
+                "key": "field_why_choose_icon",
+                "label": "Icon",
+                "name": "icon",
+                "type": "select",
+                "instructions": "Icon shown on the value card",
+                "required": 1,
+                "choices": {
+                    "book": "Book",
+                    "target": "Target",
+                    "medal": "Medal",
+                    "network": "Network"
+                },
+                "default_value": "book",
+                "return_format": "value"
+            },
+            {
+                "key": "field_why_choose_display_order",
+                "label": "Display Order",
+                "name": "display_order",
+                "type": "number",
+                "instructions": "Lower numbers appear first",
+                "default_value": 0
+            },
+            {
+                "key": "field_why_choose_title_en",
+                "label": "Title (English)",
+                "name": "title_en",
+                "type": "text",
+                "placeholder": "e.g., Hands-on Mentors"
+            },
+            {
+                "key": "field_why_choose_description_en",
+                "label": "Description (English)",
+                "name": "description_en",
+                "type": "text",
+                "placeholder": "e.g., Experience from real profiles"
+            },
+            {
+                "key": "field_why_choose_title_vi",
+                "label": "Title (Vietnamese)",
+                "name": "title_vi",
+                "type": "text",
+                "placeholder": "VD: Mentor thực chiến"
+            },
+            {
+                "key": "field_why_choose_description_vi",
+                "label": "Description (Vietnamese)",
+                "name": "description_vi",
+                "type": "text",
+                "placeholder": "VD: Kinh nghiệm từ hồ sơ thật"
+            },
+            {
+                "key": "field_why_choose_title_zh",
+                "label": "Title (Chinese)",
+                "name": "title_zh",
+                "type": "text",
+                "placeholder": "例如：实战导师"
+            },
+            {
+                "key": "field_why_choose_description_zh",
+                "label": "Description (Chinese)",
+                "name": "description_zh",
+                "type": "text",
+                "placeholder": "例如：来自真实档案的经验"
+            }
+        ],
+        "location": [
+            [
+                {
+                    "param": "post_type",
+                    "operator": "==",
+                    "value": "why_choose_item"
+                }
+            ]
+        ],
+        "menu_order": 0,
+        "position": "normal",
+        "style": "default",
+        "label_placement": "top",
+        "instruction_placement": "label",
+        "hide_on_screen": [],
+        "active": true,
+        "description": "Multilingual value-proposition card shown in the Why Choose (Kien truc gia tri) section"
+    }
+]

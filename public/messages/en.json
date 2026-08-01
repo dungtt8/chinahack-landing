@@ -96,7 +96,16 @@
         "next": "Next Step",
         "imageSlot": "Image for each phase",
         "imageTitle": "Process visual",
-        "step": "Step {number}"
+        "step": "Step {number}",
+        "completed": "Completed",
+        "inProgress": "In Progress",
+        "upcoming": "Upcoming",
+        "finalStep": "Final Step",
+        "done": "Done",
+        "current": "Current",
+        "pending": "Pending",
+        "paused": "Paused",
+        "autoPlay": "Auto-playing"
     },
     "stats": {
         "eyebrow": "Impact Snapshot",

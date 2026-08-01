@@ -18,7 +18,7 @@ export const fallbackHomeContent: HomeContent = {
         body: "ChinaHack hỗ trợ học viên tối ưu hồ sơ và chiến lược học bổng.",
         highlightQuote: "Đúng lộ trình đúng, cơ hội học bổng mở rộng hơn.",
         image: {
-            src: "/logo.svg",
+            src: "/images/anh-team.png",
             alt: "ChinaHack visual",
         },
     },
@@ -26,25 +26,41 @@ export const fallbackHomeContent: HomeContent = {
         {
             id: "w1",
             title: { en: "Hands-on Mentors", vi: "Mentor thực chiến", zh: "实战导师" },
-            description: { en: "Experience from real profiles", vi: "Kinh nghiệm từ hồ sơ thật", zh: "来自真实档案的经验" },
+            description: {
+                en: "Guided by a mentor team of PhD candidates with hands-on academic, research, and professional experience in China and internationally.",
+                vi: "Đồng hành bởi đội ngũ Mentor là Nghiên cứu sinh Tiến sĩ với kinh nghiệm học tập, nghiên cứu và làm việc thực tế tại môi trường Trung Quốc và quốc tế.",
+                zh: "由拥有中国及国际学习、科研和实际工作经验的博士生导师团队全程陪伴。",
+            },
             icon: "book",
         },
         {
             id: "w2",
             title: { en: "Clear Roadmap", vi: "Lộ trình rõ ràng", zh: "清晰的路线图" },
-            description: { en: "Stays on schedule", vi: "Bám sát mốc thời gian", zh: "紧跟时间节点" },
+            description: {
+                en: "Each profile is built on a personalized strategy with a clear timeline and goals for every stage of the application.",
+                vi: "Mỗi hồ sơ được xây dựng theo chiến lược cá nhân hóa với timeline và mục tiêu cụ thể cho từng giai đoạn apply.",
+                zh: "每份档案都根据个性化策略制定，明确每个申请阶段的时间表和目标。",
+            },
             icon: "target",
         },
         {
             id: "w3",
             title: { en: "Quality Resources", vi: "Tài nguyên chất lượng", zh: "优质资源" },
-            description: { en: "Templates and checklists", vi: "Mẫu bài và checklist", zh: "模板和清单" },
+            description: {
+                en: "A checklist, template, and resource library updated continuously to optimize your application and scholarship preparation.",
+                vi: "Hệ thống checklist, mẫu bài và tài liệu được cập nhật liên tục nhằm tối ưu quá trình chuẩn bị hồ sơ và học bổng.",
+                zh: "持续更新的清单、模板和资料库，优化申请和奖学金准备流程。",
+            },
             icon: "medal",
         },
         {
             id: "w4",
             title: { en: "Supportive Community", vi: "Cộng đồng hỗ trợ", zh: "支持性社区" },
-            description: { en: "Ongoing companionship", vi: "Đồng hành xuyên suốt", zh: "全程陪伴" },
+            description: {
+                en: "Connecting mentors, mentees, and alumni to support you before, during, and after the application season — not just until you get an offer.",
+                vi: "Kết nối mentor, mentee và alumni để đồng hành trước, trong và sau mùa apply, không chỉ dừng lại ở một offer.",
+                zh: "连接导师、学员和校友，在申请季前、中、后期全程陪伴，而不仅仅止于拿到offer。",
+            },
             icon: "network",
         },
     ],
@@ -122,33 +138,81 @@ export const fallbackHomeContent: HomeContent = {
     process: [
         {
             id: "p1",
-            title: { en: "Intake", vi: "Nhận hồ sơ", zh: "接收资料" },
-            description: { en: "Collect input information and goals.", vi: "Thu thập thông tin đầu vào và mục tiêu.", zh: "收集输入信息和目标。" },
+            title: {
+                en: "Profile Assessment & Initial Direction",
+                vi: "Đánh giá hồ sơ & Định hướng ban đầu",
+                zh: "档案评估与初步定位",
+            },
+            description: {
+                en: "Assess academic ability, personal strengths, and identify the most suitable scholarship opportunities and study programs.",
+                vi: "Đánh giá năng lực học thuật, thế mạnh cá nhân và xác định những cơ hội học bổng, chương trình học phù hợp nhất.",
+                zh: "评估学术能力和个人优势，确定最合适的奖学金机会和学习项目。",
+            },
         },
         {
             id: "p2",
-            title: { en: "Assessment", vi: "Đánh giá", zh: "评估" },
-            description: { en: "Analyze profile, GPA and scholarship level.", vi: "Phân tích profile, GPA và mức học bổng.", zh: "分析档案、GPA和奖学金水平。" },
+            title: {
+                en: "Building a Personalized Application Strategy",
+                vi: "Xây dựng chiến lược ứng tuyển cá nhân hóa",
+                zh: "制定个性化申请策略",
+            },
+            description: {
+                en: "Design an application roadmap based on each student's major direction, academic ability, and development goals.",
+                vi: "Thiết kế lộ trình ứng tuyển dựa trên định hướng ngành học, năng lực học thuật và mục tiêu phát triển của từng học viên.",
+                zh: "根据每位学生的专业方向、学术能力和发展目标，设计申请路线图。",
+            },
         },
         {
             id: "p3",
-            title: { en: "Roadmap Planning", vi: "Lập lộ trình", zh: "制定路线图" },
-            description: { en: "Build deadlines and assign categories.", vi: "Xây dựng các mốc hạn và phân công hạng mục.", zh: "建立截止日期并分配类别。" },
+            title: {
+                en: "Building and Refining Academic Documents",
+                vi: "Xây dựng và hoàn thiện hồ sơ học thuật",
+                zh: "建立并完善学术档案",
+            },
+            description: {
+                en: "Support in building, editing, and optimizing application documents such as CV, Study Plan, Personal Statement, Portfolio, and research profile (if applicable).",
+                vi: "Đồng hành xây dựng, chỉnh sửa và tối ưu các tài liệu ứng tuyển như CV, Study Plan, Personal Statement, Portfolio và hồ sơ nghiên cứu (nếu có).",
+                zh: "协助建立、修改并优化申请材料，如简历、学习计划、个人陈述、作品集和研究档案（如有）。",
+            },
         },
         {
             id: "p4",
-            title: { en: "Profile Completion", vi: "Hoàn thiện hồ sơ", zh: "完善档案" },
-            description: { en: "Essay, CV, recommendation and feedback.", vi: "Essay, CV, recommendation và phản hồi.", zh: "文书、简历、推荐信和反馈。" },
+            title: {
+                en: "University Selection & Application Submission",
+                vi: "Lựa chọn trường & Nộp hồ sơ ứng tuyển",
+                zh: "择校与提交申请",
+            },
+            description: {
+                en: "Advise on choosing suitable universities and programs, and closely track the application process to ensure timing and quality.",
+                vi: "Tư vấn lựa chọn trường, chương trình học phù hợp và theo sát quá trình ứng tuyển nhằm đảm bảo tiến độ và chất lượng hồ sơ.",
+                zh: "建议选择合适的院校和专业，并密切跟进申请进度，确保进度和档案质量。",
+            },
         },
         {
             id: "p5",
-            title: { en: "Submission", vi: "Nộp đơn", zh: "提交申请" },
-            description: { en: "Track submission deadlines and follow up on results.", vi: "Canh mốc submit và theo dõi kết quả.", zh: "把握提交时间并跟踪结果。" },
+            title: {
+                en: "Interview Practice & Admission Preparation",
+                vi: "Luyện phỏng vấn & Chuẩn bị xét tuyển",
+                zh: "面试训练与录取准备",
+            },
+            description: {
+                en: "1-on-1 mock interviews with mentors, detailed feedback, and preparation for scholarship, professor, or admission committee interviews.",
+                vi: "Tổ chức mock interview 1-1 cùng mentor, phản hồi chi tiết và chuẩn bị cho các vòng phỏng vấn học bổng, giáo sư hoặc hội đồng tuyển sinh.",
+                zh: "与导师进行一对一模拟面试，提供详细反馈，为奖学金、教授或招生委员会面试做好准备。",
+            },
         },
         {
             id: "p6",
-            title: { en: "Interview", vi: "Phỏng vấn", zh: "面试" },
-            description: { en: "Practice and support before the interview.", vi: "Luyện tập và support trước buổi interview.", zh: "面试前的练习和支持。" },
+            title: {
+                en: "Ongoing Support After Receiving the Scholarship",
+                vi: "Đồng hành sau khi nhận học bổng",
+                zh: "获得奖学金后的持续陪伴",
+            },
+            description: {
+                en: "Support with visa procedures, enrollment, pre-departure preparation, and connecting with the mentee-alumni community in China.",
+                vi: "Hỗ trợ thủ tục visa, nhập học, chuẩn bị trước khi lên đường và kết nối cộng đồng mentee - alumni tại Trung Quốc.",
+                zh: "协助办理签证、入学手续、行前准备，并连接在中国的学员与校友社群。",
+            },
         },
     ],
     services: [

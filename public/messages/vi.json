@@ -96,7 +96,16 @@
         "next": "Bước kế tiếp",
         "imageSlot": "Slot ảnh theo từng giai đoạn",
         "imageTitle": "Ảnh minh họa quy trình",
-        "step": "Bước {number}"
+        "step": "Bước {number}",
+        "completed": "Đã hoàn thành",
+        "inProgress": "Đang thực hiện",
+        "upcoming": "Sắp diễn ra",
+        "finalStep": "Bước cuối cùng",
+        "done": "Hoàn tất",
+        "current": "Đang diễn ra",
+        "pending": "Chưa bắt đầu",
+        "paused": "Đã tạm dừng",
+        "autoPlay": "Tự động chuyển bước"
     },
     "stats": {
         "eyebrow": "Số liệu nổi bật",

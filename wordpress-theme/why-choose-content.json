@@ -1,0 +1,62 @@
+[
+    {
+        "post_type": "why_choose_item",
+        "title": "Hands-on Mentors",
+        "status": "publish",
+        "acf": {
+            "icon": "book",
+            "display_order": 1,
+            "title_en": "Hands-on Mentors",
+            "description_en": "Guided by a mentor team of PhD candidates with hands-on academic, research, and professional experience in China and internationally.",
+            "title_vi": "Mentor thực chiến",
+            "description_vi": "Đồng hành bởi đội ngũ Mentor là Nghiên cứu sinh Tiến sĩ với kinh nghiệm học tập, nghiên cứu và làm việc thực tế tại môi trường Trung Quốc và quốc tế.",
+            "title_zh": "实战导师",
+            "description_zh": "由拥有中国及国际学习、科研和实际工作经验的博士生导师团队全程陪伴。"
+        }
+    },
+    {
+        "post_type": "why_choose_item",
+        "title": "Clear Roadmap",
+        "status": "publish",
+        "acf": {
+            "icon": "target",
+            "display_order": 2,
+            "title_en": "Clear Roadmap",
+            "description_en": "Each profile is built on a personalized strategy with a clear timeline and goals for every stage of the application.",
+            "title_vi": "Lộ trình rõ ràng",
+            "description_vi": "Mỗi hồ sơ được xây dựng theo chiến lược cá nhân hóa với timeline và mục tiêu cụ thể cho từng giai đoạn apply.",
+            "title_zh": "清晰的路线图",
+            "description_zh": "每份档案都根据个性化策略制定，明确每个申请阶段的时间表和目标。"
+        }
+    },
+    {
+        "post_type": "why_choose_item",
+        "title": "Quality Resources",
+        "status": "publish",
+        "acf": {
+            "icon": "medal",
+            "display_order": 3,
+            "title_en": "Quality Resources",
+            "description_en": "A checklist, template, and resource library updated continuously to optimize your application and scholarship preparation.",
+            "title_vi": "Tài nguyên chất lượng",
+            "description_vi": "Hệ thống checklist, mẫu bài và tài liệu được cập nhật liên tục nhằm tối ưu quá trình chuẩn bị hồ sơ và học bổng.",
+            "title_zh": "优质资源",
+            "description_zh": "持续更新的清单、模板和资料库，优化申请和奖学金准备流程。"
+        }
+    },
+    {
+        "post_type": "why_choose_item",
+        "title": "Supportive Community",
+        "status": "publish",
+        "acf": {
+            "icon": "network",
+            "display_order": 4,
+            "title_en": "Supportive Community",
+            "description_en": "Connecting mentors, mentees, and alumni to support you before, during, and after the application season — not just until you get an offer.",
+            "title_vi": "Cộng đồng hỗ trợ",
+            "description_vi": "Kết nối mentor, mentee và alumni để đồng hành trước, trong và sau mùa apply, không chỉ dừng lại ở một offer.",
+            "title_zh": "支持性社区",
+            "description_zh": "连接导师、学员和校友，在申请季前、中、后期全程陪伴，而不仅仅止于拿到offer。"
+        }
+    }
+]

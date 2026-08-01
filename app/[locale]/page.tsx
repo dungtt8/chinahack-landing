@@ -12,7 +12,7 @@ import { HomeCommunity } from '@/components/home/home-community';
 import { HomeLeadForm } from '@/components/home/home-lead-form';
 import { HomeUniversitiesMarquee } from '@/components/home/home-universities-marquee';
 import { Section, Container, Article } from '@/components/craft';
-import { getMentorProfiles, getRecentPosts, getSuccessStories, getUniversities, getSiteSettings } from '@/lib/wordpress';
+import { getMentorProfiles, getRecentPosts, getSuccessStories, getUniversities, getSiteSettings, getWhyChooseItems } from '@/lib/wordpress';
 import { generateContentMetadata } from '@/lib/metadata';
 import { buildOrganizationJsonLd, buildWebsiteJsonLd } from '@/lib/json-ld';
 import { JsonLd } from '@/components/seo/json-ld';
@@ -47,12 +47,13 @@ export default async function HomePage({
   const { locale } = await params;
 
   // Fetch data from WordPress in parallel
-  const [mentors, posts, successStories, universities, siteSettings] = await Promise.all([
+  const [mentors, posts, successStories, universities, siteSettings, whyChoose] = await Promise.all([
     getMentorProfiles(),
     getRecentPosts(),
     getSuccessStories(),
     getUniversities(),
     getSiteSettings(),
+    getWhyChooseItems(),
   ]);
 
   // Map locale to valid language code (en, vi, zh)
@@ -83,9 +84,10 @@ export default async function HomePage({
     mentors: mentors.length > 0 ? mentors : fallbackHomeContent.mentors,
     successStories: successStories.length > 0 ? successStories : fallbackHomeContent.successStories,
     universities: universities.length > 0 ? universities : fallbackHomeContent.universities,
+    whyChoose: whyChoose.length > 0 ? whyChoose : fallbackHomeContent.whyChoose,
   };
 
-  console.log(`[HomePage] locale=${langCode} | Fetched ${mentors.length} mentors, ${posts.length} posts, ${successStories.length} success stories, ${universities.length} universities`);
+  console.log(`[HomePage] locale=${langCode} | Fetched ${mentors.length} mentors, ${posts.length} posts, ${successStories.length} success stories, ${universities.length} universities, ${whyChoose.length} why-choose items`);
 
   return (
     <main className="space-y-0">

@@ -12,7 +12,7 @@ import type {
   FeaturedMedia,
   Lead,
 } from "./wordpress.d";
-import type { MentorItem, SuccessStory, UniversityLogo, SiteSettings } from "@/lib/home/types";
+import type { MentorItem, SuccessStory, UniversityLogo, SiteSettings, WhyChooseItem } from "@/lib/home/types";
 
 // Single source of truth for WordPress configuration
 const baseUrl = process.env.WORDPRESS_URL;
@@ -973,6 +973,66 @@ export async function getUniversities(): Promise<UniversityLogo[]> {
   return data
     .map((record) => mapWPUniversity(record))
     .filter((uni): uni is UniversityLogo => Boolean(uni));
+}
+
+const WHY_CHOOSE_ICONS = ["book", "medal", "network", "target"] as const;
+
+interface WPWhyChooseRecord {
+  id: number | string;
+  title?: { rendered?: string };
+  acf?: {
+    icon?: string;
+    display_order?: number;
+    title_en?: string;
+    title_vi?: string;
+    title_zh?: string;
+    description_en?: string;
+    description_vi?: string;
+    description_zh?: string;
+    [key: string]: unknown;
+  };
+}
+
+function isWhyChooseIcon(value: string): value is WhyChooseItem["icon"] {
+  return (WHY_CHOOSE_ICONS as readonly string[]).includes(value);
+}
+
+function mapWPWhyChooseItem(record: WPWhyChooseRecord): WhyChooseItem | null {
+  const acf = record.acf ?? {};
+
+  const titleEn = readString(acf.title_en) || stripHtmlTags(readString(record.title?.rendered));
+  if (!titleEn) return null;
+
+  const titleVi = readString(acf.title_vi) || titleEn;
+  const titleZh = readString(acf.title_zh) || titleEn;
+
+  const descriptionEn = readString(acf.description_en);
+  const descriptionVi = readString(acf.description_vi) || descriptionEn;
+  const descriptionZh = readString(acf.description_zh) || descriptionEn;
+
+  const rawIcon = readString(acf.icon);
+  const icon = isWhyChooseIcon(rawIcon) ? rawIcon : "book";
+
+  return {
+    id: `wp-${record.id}`,
+    title: { en: titleEn, vi: titleVi, zh: titleZh },
+    description: { en: descriptionEn, vi: descriptionVi, zh: descriptionZh },
+    icon,
+  };
+}
+
+export async function getWhyChooseItems(): Promise<WhyChooseItem[]> {
+  const data = await wordpressFetchGraceful<WPWhyChooseRecord[]>(
+    "/wp-json/wp/v2/why_choose_item",
+    [],
+    { per_page: 20 },
+    ["wordpress", "why-choose-items"]
+  );
+
+  return [...data]
+    .sort((a, b) => (a.acf?.display_order ?? 0) - (b.acf?.display_order ?? 0))
+    .map((record) => mapWPWhyChooseItem(record))
+    .filter((item): item is WhyChooseItem => Boolean(item));
 }
 
 /**

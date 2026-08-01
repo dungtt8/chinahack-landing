@@ -2,6 +2,8 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 Alway skip test file
+No need to use write plan document
+Skip to gen document
 
 ## Build Commands
 - `pnpm dev` - Start development server with turbo mode

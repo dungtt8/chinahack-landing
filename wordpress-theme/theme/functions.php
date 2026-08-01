@@ -75,7 +75,7 @@ add_action('init', function () {
     ]);
 
     // Register other custom post types
-    foreach (['success_story', 'university', 'mentor'] as $cpt) {
+    foreach (['success_story', 'university', 'mentor', 'why_choose_item'] as $cpt) {
         register_post_type($cpt, [
             'label'        => ucfirst(str_replace('_', ' ', $cpt)),
             'public'       => false,
