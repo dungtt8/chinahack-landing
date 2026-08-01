@@ -62,7 +62,9 @@
         "body": "ChinaHack là nền tảng kết nối mentee và mentor trong hành trình du học Trung Quốc. Chúng tôi cung cấp định hướng học thuật, hỗ trợ xây dựng hồ sơ và mentoring toàn diện.",
         "highlightQuote": "Mỗi mentee là một hành trình độc nhất",
         "imageTitle": "Ảnh giới thiệu",
-        "imagePlaceholder": "Có thể thay bằng ảnh đội ngũ, workshop hoặc hoạt động mentoring."
+        "imagePlaceholder": "Có thể thay bằng ảnh đội ngũ, workshop hoặc hoạt động mentoring.",
+        "mentoringModelTitle": "Mô hình mentoring",
+        "operationsTitle": "Vận hành chuyên nghiệp"
     },
     "whyChoose": {
         "eyebrow": "Kiến trúc giá trị",

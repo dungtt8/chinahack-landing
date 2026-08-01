@@ -62,7 +62,9 @@
         "body": "ChinaHack is a platform connecting mentees and mentors in the journey to study in China. We provide academic guidance, support for building scholarship profiles, and comprehensive mentoring.",
         "highlightQuote": "Each mentee's journey is unique",
         "imageTitle": "Introduction Image",
-        "imagePlaceholder": "Can be replaced with team, workshop, or mentoring activity photos."
+        "imagePlaceholder": "Can be replaced with team, workshop, or mentoring activity photos.",
+        "mentoringModelTitle": "Mentoring Model",
+        "operationsTitle": "Professional Operations"
     },
     "whyChoose": {
         "eyebrow": "Value Architecture",

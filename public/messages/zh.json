@@ -62,7 +62,9 @@
         "body": "ChinaHack 是连接学生和导师的中国留学平台。我们提供学术指导、奖学金文书支持和全面辅导。",
         "highlightQuote": "每个学生的申请之路都是独特的",
         "imageTitle": "介绍图片",
-        "imagePlaceholder": "可以替换为团队、工作坊或指导活动的照片。"
+        "imagePlaceholder": "可以替换为团队、工作坊或指导活动的照片。",
+        "mentoringModelTitle": "导师模式",
+        "operationsTitle": "专业运营"
     },
     "whyChoose": {
         "eyebrow": "价值架构",
