@@ -86,70 +86,67 @@ function readString(value: unknown): string {
   return typeof value === "string" ? value.trim() : "";
 }
 
-function readStringArray(value: unknown): string[] {
-  if (Array.isArray(value)) {
-    return value
-      .map((item) => (typeof item === "string" ? item.trim() : ""))
-      .filter(Boolean);
-  }
-
-  if (typeof value === "string") {
-    return value
-      .split(/\r?\n|,/)
-      .map((item) => item.trim())
-      .filter(Boolean);
-  }
-
-  return [];
+// ACF image fields exposed via native `show_in_rest` return the raw stored
+// attachment ID instead of applying the field's configured Return Format,
+// so a numeric avatar needs a follow-up request to resolve its source_url.
+async function resolveMediaUrl(id: number): Promise<string> {
+  const media = await wordpressFetchGraceful<{ source_url?: string }>(
+    `/wp-json/wp/v2/media/${id}`,
+    {},
+    undefined,
+    ["wordpress", `media-${id}`]
+  );
+  return readString(media.source_url);
 }
 
-function mapWPMentor(record: WPMentorRecord): MentorItem | null {
+async function mapWPMentor(record: WPMentorRecord): Promise<MentorItem | null> {
   const acf = record.acf ?? {};
 
   // Extract SHARED name (same across all languages)
-  const name = readString(record.title?.rendered) || readString(acf.name) || `Mentor ${record.id}`;
+  const name = readString(record.title?.rendered) || readString(acf.name);
 
   if (!name) return null;
 
   // Extract SHARED avatar (same across all languages)
   const avatar =
     readString(acf.avatar) ||
+    (typeof acf.avatar === "number" ? await resolveMediaUrl(acf.avatar) : "") ||
     readString(record._embedded?.["wp:featuredmedia"]?.[0]?.source_url);
 
   // Extract multilingual role
-  const roleEn = readString(acf.role_en) || "ChinaHack Mentor";
-  const roleVi = readString(acf.role_vi) || roleEn;
-  const roleZh = readString(acf.role_zh) || roleEn;
+  const roleEn = readString(acf.role_en);
+  const roleVi = readString(acf.role_vi);
+  const roleZh = readString(acf.role_zh);
 
   // Extract multilingual headline
-  const headlineEn = readString(acf.headline_en) || "Supporting your scholarship journey.";
-  const headlineVi = readString(acf.headline_vi) || "Đồng hành xây dựng hồ sơ học bổng.";
-  const headlineZh = readString(acf.headline_zh) || "支持您的奖学金之路。";
+  const headlineEn = readString(acf.headline_en);
+  const headlineVi = readString(acf.headline_vi);
+  const headlineZh = readString(acf.headline_zh);
 
   // Extract multilingual short bio
-  const shortBioEn = readString(acf.short_bio_en) || "Dedicated mentor at ChinaHack";
-  const shortBioVi = readString(acf.short_bio_vi) || "Mentor đồng hành cùng bạn trong hành trình ứng tuyển học bổng.";
-  const shortBioZh = readString(acf.short_bio_zh) || "与您一起申请奖学金的导师。";
+  const shortBioEn = readString(acf.short_bio_en);
+  const shortBioVi = readString(acf.short_bio_vi);
+  const shortBioZh = readString(acf.short_bio_zh);
 
   // Extract multilingual full bio
-  const fullBioEn = readString(acf.full_bio_en) || shortBioEn;
-  const fullBioVi = readString(acf.full_bio_vi) || shortBioVi;
-  const fullBioZh = readString(acf.full_bio_zh) || shortBioZh;
+  const fullBioEn = readString(acf.full_bio_en);
+  const fullBioVi = readString(acf.full_bio_vi);
+  const fullBioZh = readString(acf.full_bio_zh);
 
   // Extract multilingual quote
-  const quoteEn = readString(acf.quote_en) || "Every application needs a clear strategy aligned with your goals.";
-  const quoteVi = readString(acf.quote_vi) || "Mỗi bộ hồ sơ đều cần một chiến lược rõ ràng và phù hợp với mục tiêu của bạn.";
-  const quoteZh = readString(acf.quote_zh) || "每份申请都需要一个明确的战略。";
+  const quoteEn = readString(acf.quote_en);
+  const quoteVi = readString(acf.quote_vi);
+  const quoteZh = readString(acf.quote_zh);
 
-  // Extract focus areas (multilingual - one per line)
-  const focusAreasEn = readStringArray(acf.focus_areas_en) || ["Mentorship", "Scholarship strategy"];
-  const focusAreasVi = readStringArray(acf.focus_areas_vi) || focusAreasEn;
-  const focusAreasZh = readStringArray(acf.focus_areas_zh) || focusAreasEn;
+  // Extract focus areas (multilingual - comma or newline separated)
+  const focusAreasEn = readString(acf.focus_areas_en);
+  const focusAreasVi = readString(acf.focus_areas_vi);
+  const focusAreasZh = readString(acf.focus_areas_zh);
 
   // Extract achievements (multilingual - one per line)
-  const achievementsEn = readStringArray(acf.achievements_en) || ["Supporting mentees through scholarship preparation"];
-  const achievementsVi = readStringArray(acf.achievements_vi) || achievementsEn;
-  const achievementsZh = readStringArray(acf.achievements_zh) || achievementsEn;
+  const achievementsEn = readString(acf.achievements_en);
+  const achievementsVi = readString(acf.achievements_vi);
+  const achievementsZh = readString(acf.achievements_zh);
 
   return {
     id: `wp-${record.id}`,
@@ -159,16 +156,8 @@ function mapWPMentor(record: WPMentorRecord): MentorItem | null {
     headline: { en: headlineEn, vi: headlineVi, zh: headlineZh },
     shortBio: { en: shortBioEn, vi: shortBioVi, zh: shortBioZh },
     fullBio: { en: fullBioEn, vi: fullBioVi, zh: fullBioZh },
-    focusAreas: focusAreasEn.map((area, idx) => ({
-      en: area,
-      vi: focusAreasVi[idx] || area,
-      zh: focusAreasZh[idx] || area,
-    })),
-    achievements: achievementsEn.map((achievement, idx) => ({
-      en: achievement,
-      vi: achievementsVi[idx] || achievement,
-      zh: achievementsZh[idx] || achievement,
-    })),
+    focusAreas: { en: focusAreasEn, vi: focusAreasVi, zh: focusAreasZh },
+    achievements: { en: achievementsEn, vi: achievementsVi, zh: achievementsZh },
     quote: { en: quoteEn, vi: quoteVi, zh: quoteZh },
   };
 }
@@ -181,9 +170,8 @@ async function getMentorsFromEndpoint(path: string): Promise<MentorItem[]> {
     ["wordpress", "mentors"]
   );
 
-  return data
-    .map((record) => mapWPMentor(record))
-    .filter((mentor): mentor is MentorItem => Boolean(mentor));
+  const mentors = await Promise.all(data.map((record) => mapWPMentor(record)));
+  return mentors.filter((mentor): mentor is MentorItem => Boolean(mentor));
 }
 
 // Core fetch - throws on error (for functions that require data)

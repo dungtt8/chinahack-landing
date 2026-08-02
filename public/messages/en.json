@@ -120,7 +120,10 @@
         "achievements": "Notable Achievements",
         "viewProfile": "View Detailed Profile",
         "overview": "Application Overview",
-        "closeModal": "Close mentor profile"
+        "closeModal": "Close mentor profile",
+        "verified": "Verified",
+        "emptyState": "Profile being updated",
+        "emptyStateDesc": "Detailed information for this mentor will be added soon."
     },
     "universities": {
         "heading": "Featured Universities",

@@ -40,8 +40,8 @@ export interface MentorItem {
     headline: LocalizedString;
     shortBio: LocalizedString;
     fullBio: LocalizedString;
-    focusAreas: LocalizedString[];
-    achievements: LocalizedString[];
+    focusAreas: LocalizedString;
+    achievements: LocalizedString;
     quote: LocalizedString;
 }
 

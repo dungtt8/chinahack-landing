@@ -120,7 +120,10 @@
         "achievements": "Thành tích nổi bật",
         "viewProfile": "Xem hồ sơ chi tiết",
         "overview": "Tổng quan hồ sơ",
-        "closeModal": "Đóng hồ sơ mentor"
+        "closeModal": "Đóng hồ sơ mentor",
+        "verified": "Đã xác thực",
+        "emptyState": "Hồ sơ đang được cập nhật",
+        "emptyStateDesc": "Thông tin chi tiết của mentor này sẽ sớm được bổ sung."
     },
     "universities": {
         "heading": "Một số trường tiêu biểu",

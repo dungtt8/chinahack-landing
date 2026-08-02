@@ -81,7 +81,7 @@ export default async function HomePage({
       subtitle: siteSettings.leadForm.subtitle[langCode],
       submitText: siteSettings.leadForm.submitText[langCode],
     },
-    mentors: mentors.length > 0 ? mentors : fallbackHomeContent.mentors,
+    mentors,
     successStories: successStories.length > 0 ? successStories : fallbackHomeContent.successStories,
     universities: universities.length > 0 ? universities : fallbackHomeContent.universities,
     whyChoose: whyChoose.length > 0 ? whyChoose : fallbackHomeContent.whyChoose,

@@ -120,7 +120,10 @@
         "achievements": "突出成就",
         "viewProfile": "查看详细资料",
         "overview": "文书概览",
-        "closeModal": "关闭导师资料"
+        "closeModal": "关闭导师资料",
+        "verified": "已认证",
+        "emptyState": "资料更新中",
+        "emptyStateDesc": "该导师的详细信息即将补充。"
     },
     "universities": {
         "heading": "知名院校",
