@@ -160,14 +160,6 @@ export function HomeMentors({ mentors }: HomeMentorsProps) {
                                     locale={locale}
                                 />
 
-                                {/* Verified badge */}
-                                <div className="absolute left-4 top-4 z-20">
-                                    <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-wider text-white backdrop-blur-md border border-white/20">
-                                        <CheckCircle weight="fill" className="h-3.5 w-3.5 text-emerald-400" />
-                                        {t("mentors.verified")}
-                                    </span>
-                                </div>
-
                                 {/* Name & role overlay at bottom */}
                                 <div className="absolute bottom-0 left-0 right-0 z-10 p-5 text-white">
                                     <h3 className="text-lg font-bold leading-tight tracking-tight">{mentorName}</h3>
