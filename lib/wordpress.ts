@@ -977,7 +977,11 @@ interface WPWhyChooseRecord {
     description_en?: string;
     description_vi?: string;
     description_zh?: string;
+    image?: unknown;
     [key: string]: unknown;
+  };
+  _embedded?: {
+    "wp:featuredmedia"?: Array<{ source_url?: string; alt_text?: string }>;
   };
 }
 
@@ -985,7 +989,7 @@ function isWhyChooseIcon(value: string): value is WhyChooseItem["icon"] {
   return (WHY_CHOOSE_ICONS as readonly string[]).includes(value);
 }
 
-function mapWPWhyChooseItem(record: WPWhyChooseRecord): WhyChooseItem | null {
+async function mapWPWhyChooseItem(record: WPWhyChooseRecord): Promise<WhyChooseItem | null> {
   const acf = record.acf ?? {};
 
   const titleEn = readString(acf.title_en) || stripHtmlTags(readString(record.title?.rendered));
@@ -1001,26 +1005,36 @@ function mapWPWhyChooseItem(record: WPWhyChooseRecord): WhyChooseItem | null {
   const rawIcon = readString(acf.icon);
   const icon = isWhyChooseIcon(rawIcon) ? rawIcon : "book";
 
+  const featuredMedia = record._embedded?.["wp:featuredmedia"]?.[0];
+  const imageSrc =
+    readString(acf.image) ||
+    (typeof acf.image === "number" ? await resolveMediaUrl(acf.image) : "") ||
+    readString(featuredMedia?.source_url);
+
+  const image = imageSrc
+    ? { src: imageSrc, alt: readString(featuredMedia?.alt_text) || titleEn }
+    : undefined;
+
   return {
     id: `wp-${record.id}`,
     title: { en: titleEn, vi: titleVi, zh: titleZh },
     description: { en: descriptionEn, vi: descriptionVi, zh: descriptionZh },
     icon,
+    image,
   };
 }
 
 export async function getWhyChooseItems(): Promise<WhyChooseItem[]> {
   const data = await wordpressFetchGraceful<WPWhyChooseRecord[]>(
-    "/wp-json/wp/v2/why_choose_item",
+    "/wp-json/wp/v2/why-choose-item",
     [],
-    { per_page: 20 },
+    { per_page: 20, _embed: true },
     ["wordpress", "why-choose-items"]
   );
 
-  return [...data]
-    .sort((a, b) => (a.acf?.display_order ?? 0) - (b.acf?.display_order ?? 0))
-    .map((record) => mapWPWhyChooseItem(record))
-    .filter((item): item is WhyChooseItem => Boolean(item));
+  const sorted = [...data].sort((a, b) => (a.acf?.display_order ?? 0) - (b.acf?.display_order ?? 0));
+  const items = await Promise.all(sorted.map((record) => mapWPWhyChooseItem(record)));
+  return items.filter((item): item is WhyChooseItem => Boolean(item));
 }
 
 /**

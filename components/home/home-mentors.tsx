@@ -380,7 +380,7 @@ export function HomeMentors({ mentors }: HomeMentorsProps) {
                                             <GraduationCap weight="fill" className="h-4 w-4" />
                                             {t("mentors.overview")}
                                         </div>
-                                        <p className="mt-3 text-sm leading-7 text-slate-700 whitespace-pre-line">
+                                        <p className="mt-3 max-h-64 overflow-y-auto pr-2 text-sm leading-7 text-slate-700 whitespace-pre-line">
                                             {extractLocalized(selectedMentor.fullBio, locale)}
                                         </p>
                                     </div>
@@ -393,7 +393,13 @@ export function HomeMentors({ mentors }: HomeMentorsProps) {
                                             <Medal weight="fill" className="h-4 w-4" />
                                             {t("mentors.achievements")}
                                         </div>
-                                        <ul className="mt-3 space-y-2.5">
+                                        <ul
+                                            className={`mt-3 space-y-2.5 overflow-y-auto pr-2 ${
+                                                selectedMentor.fullBio && extractLocalized(selectedMentor.fullBio, locale).trim()
+                                                    ? "max-h-64"
+                                                    : "max-h-[32rem]"
+                                            }`}
+                                        >
                                             {parseAchievements(
                                                 extractLocalized(selectedMentor.achievements, locale)
                                             ).map((achievement, i) => (
