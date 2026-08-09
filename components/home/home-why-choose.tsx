@@ -34,13 +34,13 @@ export function HomeWhyChoose({ items }: HomeWhyChooseProps) {
                 </p>
             </div>
 
-            <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            <div className="flex flex-wrap justify-center gap-4">
                 {items.map((item) => {
                     const Icon = iconFor(item.icon);
                     return (
                         <article
                             key={item.id}
-                            className="poster-card group space-y-4 rounded-[24px] p-5 transition duration-300 hover:-translate-y-1"
+                            className="poster-card group w-full space-y-4 rounded-[24px] p-5 transition duration-300 hover:-translate-y-1 sm:w-[calc(50%-0.5rem)] xl:w-[calc(25%-0.75rem)]"
                         >
                             <UploadReadyImage
                                 image={item.image}
