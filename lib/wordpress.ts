@@ -86,9 +86,18 @@ function readString(value: unknown): string {
   return typeof value === "string" ? value.trim() : "";
 }
 
-// ACF image fields exposed via native `show_in_rest` return the raw stored
-// attachment ID instead of applying the field's configured Return Format,
-// so a numeric avatar needs a follow-up request to resolve its source_url.
+// ACF image fields can come back as a plain URL string, a raw attachment ID
+// (native `show_in_rest` ignores the field's configured Return Format), or an
+// image array/object (Return Format = "Image Array"), e.g. { url, sizes, ... }.
+function readAcfImageUrl(value: unknown): string {
+  if (typeof value === "string") return readString(value);
+  if (value && typeof value === "object") {
+    const obj = value as Record<string, unknown>;
+    return readString(obj.url) || readString(obj.source_url);
+  }
+  return "";
+}
+
 async function resolveMediaUrl(id: number): Promise<string> {
   const media = await wordpressFetchGraceful<{ source_url?: string }>(
     `/wp-json/wp/v2/media/${id}`,
@@ -109,7 +118,7 @@ async function mapWPMentor(record: WPMentorRecord): Promise<MentorItem | null> {
 
   // Extract SHARED avatar (same across all languages)
   const avatar =
-    readString(acf.avatar) ||
+    readAcfImageUrl(acf.avatar) ||
     (typeof acf.avatar === "number" ? await resolveMediaUrl(acf.avatar) : "") ||
     readString(record._embedded?.["wp:featuredmedia"]?.[0]?.source_url);
 
@@ -1007,7 +1016,7 @@ async function mapWPWhyChooseItem(record: WPWhyChooseRecord): Promise<WhyChooseI
 
   const featuredMedia = record._embedded?.["wp:featuredmedia"]?.[0];
   const imageSrc =
-    readString(acf.image) ||
+    readAcfImageUrl(acf.image) ||
     (typeof acf.image === "number" ? await resolveMediaUrl(acf.image) : "") ||
     readString(featuredMedia?.source_url);
 
@@ -1042,6 +1051,9 @@ export async function getWhyChooseItems(): Promise<WhyChooseItem[]> {
  */
 interface WPACFOptionsRecord {
   id: string;
+  _embedded?: {
+    "wp:featuredmedia"?: Array<{ source_url?: string }>;
+  };
   acf?: {
     hero_title_en?: string;
     hero_title_vi?: string;
@@ -1111,6 +1123,7 @@ function mapWPSiteSettings(record: WPACFOptionsRecord): SiteSettings {
         vi: readString(acf.about_quote_vi) || "Đúng lộ trình đúng, cơ hội học bổng mở rộng hơn.",
         zh: readString(acf.about_quote_zh) || "正确的路线图，更广泛的奖学金机会。",
       },
+      image: readString(record._embedded?.["wp:featuredmedia"]?.[0]?.source_url) || undefined,
     },
     leadForm: {
       title: {
@@ -1137,7 +1150,7 @@ export async function getSiteSettings(): Promise<SiteSettings> {
   const data = await wordpressFetchGraceful<WPACFOptionsRecord[]>(
     "/wp-json/wp/v2/site_settings",
     [{}] as WPACFOptionsRecord[],
-    { per_page: 1 },
+    { per_page: 1, _embed: true },
     ["wordpress", "site-settings"]
   );
 

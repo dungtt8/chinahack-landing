@@ -145,6 +145,7 @@ export interface LocalizedAboutData {
     heading: LocalizedString;
     body: LocalizedString;
     highlightQuote: LocalizedString;
+    image?: string;
 }
 
 export interface LocalizedLeadFormContent {

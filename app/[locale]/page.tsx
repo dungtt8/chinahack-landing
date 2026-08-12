@@ -74,6 +74,9 @@ export default async function HomePage({
       heading: siteSettings.about.heading[langCode],
       body: siteSettings.about.body[langCode],
       highlightQuote: siteSettings.about.highlightQuote[langCode],
+      image: siteSettings.about.image
+        ? { src: siteSettings.about.image, alt: siteSettings.about.heading[langCode] }
+        : fallbackHomeContent.about.image,
     },
     leadForm: {
       ...fallbackHomeContent.leadForm,

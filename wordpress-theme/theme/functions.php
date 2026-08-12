@@ -68,7 +68,7 @@ add_action('init', function () {
         'public'         => false,
         'show_in_menu'   => true,
         'show_in_rest'   => true,  // CRITICAL: Enable REST API
-        'supports'       => ['title'],
+        'supports'       => ['title', 'thumbnail'],
         'has_archive'    => false,
         'capability_type' => 'post',
         'menu_icon'      => 'dashicons-admin-generic',
