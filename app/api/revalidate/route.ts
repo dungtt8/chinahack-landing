@@ -14,19 +14,19 @@ export async function POST(request: NextRequest) {
 
     // Shared tag used by virtually every WordPress fetch (mentors, why-choose
     // items, universities, success stories, categories, tags, authors, etc.)
-    revalidateTag('wordpress');
+    revalidateTag('wordpress', 'max');
 
     // Determine which locales to revalidate
     const locales = lang ? [lang] : ['en', 'vi', 'zh'];
 
     // Revalidate cache tags for each locale
     locales.forEach(locale => {
-      revalidateTag(`posts-${locale}`);
-      revalidateTag(`pages-${locale}`);
+      revalidateTag(`posts-${locale}`, 'max');
+      revalidateTag(`pages-${locale}`, 'max');
 
       if (id) {
-        revalidateTag(`post-${id}-${locale}`);
-        revalidateTag(`page-${id}-${locale}`);
+        revalidateTag(`post-${id}-${locale}`, 'max');
+        revalidateTag(`page-${id}-${locale}`, 'max');
       }
     });
 
