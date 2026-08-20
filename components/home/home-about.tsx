@@ -79,7 +79,7 @@ export function HomeAbout({ data }: HomeAboutProps) {
                             title={""}
                             subtitle={""}
                             ratioClassName="aspect-auto h-full"
-                            className="absolute right-0 top-0 h-full w-full rounded-none border-0 opacity-15 mix-blend-multiply"
+                            className="absolute right-0 top-0 h-full w-full rounded-none border-0 opacity-60 mix-blend-multiply"
                         />
                     </div>
                 ) : null}
