@@ -13,7 +13,7 @@ type SiteConfig = {
 export const siteConfig: SiteConfig = {
   site_name: "ChinaHack",
   site_description: "Mentorship và quy trình ứng tuyển học bổng cho học sinh, sinh viên định hướng du học Trung Quốc.",
-  site_domain: "https://chinahack.revonexus.net",
+  site_domain: "https://chinahack.gb.edu.vn",
   seo: {
     vi: {
       title: "ChinaHack | Mentorship & Lộ trình học bổng du học Trung Quốc",
