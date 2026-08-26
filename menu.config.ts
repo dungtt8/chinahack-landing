@@ -3,6 +3,7 @@ export const mainMenu = {
   home: "/",
   about: "/#about",
   blog: "/posts",
+  englishCenter: "https://english.gb.edu.vn",
 };
 
 export const contentMenu = {

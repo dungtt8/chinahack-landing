@@ -28,6 +28,7 @@ import { siteConfig } from "@/site.config";
 // Prefixes an internal path with the current locale so nav clicks don't fall through
 // to the "/" root, which 307-redirects based on Accept-Language instead of staying put.
 function localizeHref(href: string, locale?: string): string {
+  if (href.startsWith("http://") || href.startsWith("https://")) return href;
   if (!locale) return href;
   if (href === "/") return `/${locale}`;
   if (href.startsWith("/#")) return `/${locale}${href.slice(1)}`;
@@ -99,11 +100,28 @@ function MobileLink({
   ...props
 }: MobileLinkProps) {
   const router = useRouter();
+  const hrefStr = href.toString();
+  const isExternal = hrefStr.startsWith("http://") || hrefStr.startsWith("https://");
+
+  if (isExternal) {
+    return (
+      <a
+        href={hrefStr}
+        target="_blank"
+        rel="noopener noreferrer"
+        onClick={() => onOpenChange?.(false)}
+        className={cn("text-lg", className)}
+      >
+        {children}
+      </a>
+    );
+  }
+
   return (
     <Link
       href={href}
       onClick={() => {
-        router.push(href.toString());
+        router.push(hrefStr);
         onOpenChange?.(false);
       }}
       className={cn("text-lg", className)}

@@ -25,6 +25,7 @@ interface NavProps {
 // Prefixes an internal path with the current locale so nav clicks don't fall through
 // to the "/" root, which 307-redirects based on Accept-Language instead of staying put.
 function localizeHref(href: string, locale?: string): string {
+  if (href.startsWith("http://") || href.startsWith("https://")) return href;
   if (!locale) return href;
   if (href === "/") return `/${locale}`;
   if (href.startsWith("/#")) return `/${locale}${href.slice(1)}`;
@@ -69,13 +70,19 @@ export function Nav({ className, children, id, locale }: NavProps) {
         {children}
         <div className="flex items-center gap-2">
           <div className="mx-2 hidden md:flex">
-            {Object.entries(mainMenu).map(([key, href]) => (
-              <Button key={href} asChild variant="ghost" size="sm">
-                <Link href={localizeHref(href, locale)}>
-                  {t(`nav.${key}`)}
-                </Link>
-              </Button>
-            ))}
+            {Object.entries(mainMenu).map(([key, href]) => {
+              const isExternal = href.startsWith("http://") || href.startsWith("https://");
+              return (
+                <Button key={href} asChild variant="ghost" size="sm">
+                  <Link
+                    href={localizeHref(href, locale)}
+                    {...(isExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                  >
+                    {t(`nav.${key}`)}
+                  </Link>
+                </Button>
+              );
+            })}
           </div>
           <LanguageSwitcher />
           <Button asChild className="hidden sm:flex rounded-full bg-[#6e59b1] px-5 hover:bg-[#5f4b9f]">
