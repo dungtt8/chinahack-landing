@@ -83,7 +83,7 @@ export default async function PostPage({
       />
       <Container>
         <Prose>
-          <h2>{post.title.rendered}</h2>
+          <h1>{post.title.rendered}</h1>
           <div dangerouslySetInnerHTML={{ __html: post.content.rendered }} />
         </Prose>
       </Container>

@@ -6,8 +6,8 @@ ChinaHack helps students evaluate their profile, build a scholarship strategy, a
 
 ## Site
 
-- [Homepage (English)](https://chinahack.revonexus.net/en)
-- [Homepage (Tiếng Việt)](https://chinahack.revonexus.net/vi)
-- [Homepage (中文)](https://chinahack.revonexus.net/zh)
-- [Blog posts](https://chinahack.revonexus.net/en/posts)
-- [Sitemap](https://chinahack.revonexus.net/sitemap.xml)
+- [Homepage (English)](https://chinahack.gb.edu.vn/en)
+- [Homepage (Tiếng Việt)](https://chinahack.gb.edu.vn/vi)
+- [Homepage (中文)](https://chinahack.gb.edu.vn/zh)
+- [Blog posts](https://chinahack.gb.edu.vn/en/posts)
+- [Sitemap](https://chinahack.gb.edu.vn/sitemap.xml)

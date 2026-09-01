@@ -36,7 +36,7 @@ export async function PostCard({ post, locale }: { post: Post; locale?: string }
             <Image
               className="h-full w-full object-cover"
               src={media.source_url}
-              alt={post.title?.rendered || t("noImage")}
+              alt={media.alt_text || post.title?.rendered || t("noImage")}
               width={400}
               height={200}
             />
