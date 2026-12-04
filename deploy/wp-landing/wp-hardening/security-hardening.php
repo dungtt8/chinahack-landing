@@ -63,6 +63,8 @@ add_filter('register_post_type_args', function ($args, $post_type) {
     }
     return $args;
 }, 10, 2);
+// Ưu tiên 999 (chạy SAU CÙNG): ACF_Rest_Api::initialize và các khối Polylang cũng gắn vào
+// rest_pre_dispatch ở ưu tiên 10 và trả về null, nên sẽ xóa mất lỗi này nếu chạy sau nó.
 add_filter('rest_pre_dispatch', function ($result, $server, $request) {
     if (preg_match('#^/wp/v2/leads(/|$)#', $request->get_route())
         && in_array($request->get_method(), array('GET', 'HEAD'), true)
@@ -70,4 +72,4 @@ add_filter('rest_pre_dispatch', function ($result, $server, $request) {
         return new WP_Error('rest_forbidden', 'Không có quyền.', array('status' => rest_authorization_required_code()));
     }
     return $result;
-}, 10, 3);
+}, 999, 3);
