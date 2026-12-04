@@ -67,7 +67,7 @@ jobs:
       - name: PHP syntax
         run: |
           set -euo pipefail
-          find deploy/wp-landing/wp wordpress-theme/theme wordpress-theme/next-revalidate -name '*.php' -print0 \
+          find deploy/wp-landing/wp deploy/wp-landing/wp-hardening wordpress-theme/theme wordpress-theme/next-revalidate -name '*.php' -print0 \
             | xargs -0 -n1 php -l
 
   deploy:
