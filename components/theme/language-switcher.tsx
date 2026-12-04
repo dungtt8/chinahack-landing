@@ -57,11 +57,11 @@ export default function LanguageSwitcher() {
                 <Button
                     variant="outline"
                     size="sm"
-                    className="gap-2 rounded-full border-gray-300 hover:bg-gray-50"
+                    className="shrink-0 gap-1.5 rounded-full border-gray-300 px-3 hover:bg-gray-50"
+                    aria-label={LOCALE_LABELS[currentLocale]}
                 >
                     <Globe weight="bold" className="h-4 w-4" />
-                    <span className="hidden sm:inline text-sm font-medium">{LOCALE_LABELS[currentLocale]}</span>
-                    <span className="sm:hidden text-sm">{LOCALE_FLAGS[currentLocale]}</span>
+                    <span className="text-sm font-semibold uppercase">{currentLocale}</span>
                 </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-40">

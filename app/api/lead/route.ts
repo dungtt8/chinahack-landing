@@ -13,26 +13,66 @@ const WORDPRESS_BASIC_AUTH = btoa(
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const ADMIN_EMAIL = "info@chinahack.xxx";
 
+function escapeHtml(value: string): string {
+    return value
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+}
+
+/**
+ * The client's address as seen by the trusted proxy. The first X-Forwarded-For entry is whatever the
+ * client sent, so it is not used: prefer X-Real-IP, otherwise the LAST X-Forwarded-For entry, which
+ * is the one appended by the proxy that received the request.
+ */
+function getClientIp(request: Request): string | null {
+    const real = request.headers.get("x-real-ip")?.trim();
+    if (real) return real;
+    const forwarded = request.headers.get("x-forwarded-for");
+    if (!forwarded) return null;
+    const parts = forwarded.split(",").map((p) => p.trim()).filter(Boolean);
+    return parts.length > 0 ? parts[parts.length - 1] : null;
+}
+
+// Best-effort per-IP limiter (in-memory, per server instance): 5 submissions / 10 minutes.
+const RATE_WINDOW_MS = 10 * 60 * 1000;
+const RATE_MAX = 5;
+const hits = new Map<string, number[]>();
+
+function isRateLimited(ip: string): boolean {
+    const now = Date.now();
+    const recent = (hits.get(ip) ?? []).filter((t) => now - t < RATE_WINDOW_MS);
+    recent.push(now);
+    hits.set(ip, recent);
+    if (hits.size > 5000) {
+        for (const [key, times] of hits) {
+            if (times.every((t) => now - t >= RATE_WINDOW_MS)) hits.delete(key);
+        }
+    }
+    return recent.length > RATE_MAX;
+}
+
 /**
  * Validate lead form payload
  */
+/** Trimmed string, or "" for anything that is not a string (numbers, null, objects...). */
+const text = (value: unknown): string => (typeof value === "string" ? value.trim() : "");
+
 function validate(payload: Partial<LeadFormPayload>): Partial<Record<keyof LeadFormPayload, string>> {
     const errors: Partial<Record<keyof LeadFormPayload, string>> = {};
 
-    if (!payload.fullName?.trim()) {
+    if (!text(payload.fullName)) {
         errors.fullName = "Full name is required.";
     }
 
-    if (!payload.email?.trim() || !EMAIL_REGEX.test(payload.email)) {
+    if (text(payload.email) && !EMAIL_REGEX.test(text(payload.email))) {
         errors.email = "Please enter a valid email format.";
     }
 
-    if (!payload.phone?.trim()) {
+    if (!text(payload.phone)) {
         errors.phone = "Phone number is required.";
-    }
-
-    if (!payload.gpa?.trim()) {
-        errors.gpa = "GPA is required.";
     }
 
     return errors;
@@ -89,11 +129,11 @@ async function sendAdminEmail(payload: LeadFormPayload): Promise<void> {
         html: `
             <h2 style="font-family: sans-serif; color: #333;">New Profile Assessment Request</h2>
             <div style="font-family: sans-serif; color: #555; line-height: 1.6;">
-                <p><strong>Name:</strong> ${payload.fullName}</p>
-                <p><strong>Email:</strong> ${payload.email}</p>
-                <p><strong>Phone:</strong> ${payload.phone}</p>
-                <p><strong>GPA:</strong> ${payload.gpa}</p>
-                <p><strong>Note:</strong> ${payload.note || "(empty)"}</p>
+                <p><strong>Name:</strong> ${escapeHtml(payload.fullName)}</p>
+                <p><strong>Email:</strong> ${escapeHtml(payload.email || "") || "(empty)"}</p>
+                <p><strong>Phone:</strong> ${escapeHtml(payload.phone)}</p>
+                <p><strong>GPA / HSK / IELTS:</strong> ${escapeHtml(payload.gpa || "") || "(empty)"}</p>
+                <p><strong>Note:</strong> ${escapeHtml(payload.note || "").replace(/\n/g, "<br />") || "(empty)"}</p>
                 <hr style="border: none; border-top: 1px solid #ddd; margin: 20px 0;" />
                 <p><a href="${WORDPRESS_URL}/wp-admin/edit.php?post_type=leads" style="color: #0066cc;">View all leads →</a></p>
             </div>
@@ -102,7 +142,21 @@ async function sendAdminEmail(payload: LeadFormPayload): Promise<void> {
 }
 
 export async function POST(request: Request) {
-    const payload = (await request.json()) as Partial<LeadFormPayload>;
+    let payload: Partial<LeadFormPayload>;
+    try {
+        payload = (await request.json()) as Partial<LeadFormPayload>;
+    } catch {
+        return NextResponse.json({ success: false, message: "Invalid JSON body." }, { status: 400 });
+    }
+    if (!payload || typeof payload !== "object") {
+        return NextResponse.json({ success: false, message: "Invalid payload." }, { status: 400 });
+    }
+
+    // Honeypot: pretend success so bots get no signal, but store/send nothing.
+    if (text(payload.website)) {
+        return NextResponse.json({ success: true, message: "OK" }, { status: 200 });
+    }
+
     const errors = validate(payload);
 
     // Validation failed
@@ -117,7 +171,13 @@ export async function POST(request: Request) {
         );
     }
 
-    const clientIp = request.headers.get("x-forwarded-for")?.split(",")[0] ?? null;
+    const clientIp = getClientIp(request);
+    if (clientIp && isRateLimited(clientIp)) {
+        return NextResponse.json(
+            { success: false, message: "Too many submissions. Please try again later." },
+            { status: 429 }
+        );
+    }
     let leadId: number | null = null;
 
     // Attempt to create WordPress lead

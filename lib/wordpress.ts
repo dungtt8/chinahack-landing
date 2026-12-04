@@ -13,6 +13,7 @@ import type {
   Lead,
 } from "./wordpress.d";
 import type { MentorItem, SuccessStory, UniversityLogo, SiteSettings, WhyChooseItem } from "@/lib/home/types";
+import type { LandingOverrides } from "@/lib/home/landing-copy";
 
 // Single source of truth for WordPress configuration
 const baseUrl = process.env.WORDPRESS_URL;
@@ -933,9 +934,17 @@ function mapWPUniversity(record: WPUniversityRecord): UniversityLogo | null {
     readString(record._embedded?.["wp:featuredmedia"]?.[0]?.source_url) ||
     "";
 
+  const nameEn = stripHtmlTags(readString(acf.name_en));
+  const nameZh = stripHtmlTags(readString(acf.name_zh));
+
   return {
     id: `wp-${record.id}`,
     name: stripHtmlTags(name),
+    names: {
+      vi: stripHtmlTags(name),
+      ...(nameEn ? { en: nameEn } : {}),
+      ...(nameZh ? { zh: nameZh } : {}),
+    },
     logo,
   };
 }
@@ -954,6 +963,50 @@ export async function getSuccessStories(): Promise<SuccessStory[]> {
   return data
     .map((record) => mapWPSuccessStory(record))
     .filter((story): story is SuccessStory => Boolean(story));
+}
+
+/**
+ * Landing sections (post type `landing_section`). Each post's slug is the section key (hero, about, ...)
+ * and its ACF textarea fields hold JSON: copy_all (every language), copy_vi, copy_en, copy_zh.
+ * Returns only well-formed JSON objects; merging and validation happen in mergeLandingCopy().
+ */
+interface WPLandingSectionRecord {
+  slug?: string;
+  acf?: Record<string, unknown>;
+}
+
+function parseJsonObject(value: unknown): Record<string, unknown> | null {
+  if (typeof value !== "string" || !value.trim()) return null;
+  try {
+    const parsed: unknown = JSON.parse(value);
+    return parsed && typeof parsed === "object" && !Array.isArray(parsed)
+      ? (parsed as Record<string, unknown>)
+      : null;
+  } catch {
+    return null;
+  }
+}
+
+export async function getLandingSections(): Promise<LandingOverrides> {
+  const data = await wordpressFetchGraceful<WPLandingSectionRecord[]>(
+    "/wp-json/wp/v2/landing_section",
+    [],
+    { per_page: 100 },
+    ["wordpress", "landing-sections"]
+  );
+
+  const overrides: LandingOverrides = { all: {}, vi: {}, en: {}, zh: {} };
+  for (const record of data) {
+    const key = readString(record.slug);
+    if (!key) continue;
+    const acf = record.acf ?? {};
+    for (const [layer, field] of [["all", "copy_all"], ["vi", "copy_vi"], ["en", "copy_en"], ["zh", "copy_zh"]] as const) {
+      const parsed = parseJsonObject(acf[field]);
+      if (parsed) overrides[layer][key] = parsed;
+      else if (readString(acf[field])) console.warn(`[landing] ${key}.${field} is not a valid JSON object, ignored`);
+    }
+  }
+  return overrides;
 }
 
 /**
