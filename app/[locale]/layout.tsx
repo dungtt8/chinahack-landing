@@ -5,6 +5,7 @@ import { Footer } from '@/components/layout/footer';
 import { isValidLocale } from '@/lib/i18n';
 import { IntlProvider } from './provider';
 import '../globals.css';
+import './landing.css';
 
 export default async function LocaleLayout({
   children,

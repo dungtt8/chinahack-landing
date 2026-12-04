@@ -1,0 +1,621 @@
+{
+    "key": "group_site_settings",
+    "title": "Site Settings - Multilingual",
+    "fields": [
+        {
+            "key": "field_hero_section",
+            "label": "Hero Section",
+            "name": "",
+            "aria-label": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placement": "top",
+            "endpoint": 0,
+            "selected": 0
+        },
+        {
+            "key": "field_hero_title_en",
+            "label": "Hero Title (English)",
+            "name": "hero_title_en",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Main headline for hero section",
+            "required": 1,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "100",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_hero_subtitle_en",
+            "label": "Hero Subtitle (English)",
+            "name": "hero_subtitle_en",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Secondary headline",
+            "required": 1,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "100",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_hero_cta_text_en",
+            "label": "Hero CTA Button Text (English)",
+            "name": "hero_cta_text_en",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Call-to-action button text",
+            "required": 1,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "100",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_hero_title_vi",
+            "label": "Hero Title (Tiếng Việt)",
+            "name": "hero_title_vi",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Tiêu đề chính cho phần hero",
+            "required": 1,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "100",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_hero_subtitle_vi",
+            "label": "Hero Subtitle (Tiếng Việt)",
+            "name": "hero_subtitle_vi",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Tiêu đề phụ",
+            "required": 1,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "100",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_hero_cta_text_vi",
+            "label": "Hero CTA Button Text (Tiếng Việt)",
+            "name": "hero_cta_text_vi",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Văn bản nút gọi hành động",
+            "required": 1,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "100",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_hero_title_zh",
+            "label": "Hero Title (中文)",
+            "name": "hero_title_zh",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "英雄部分的主要标题",
+            "required": 1,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "100",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_hero_subtitle_zh",
+            "label": "Hero Subtitle (中文)",
+            "name": "hero_subtitle_zh",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "副标题",
+            "required": 1,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "100",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_hero_cta_text_zh",
+            "label": "Hero CTA Button Text (中文)",
+            "name": "hero_cta_text_zh",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "行动召唤按钮文本",
+            "required": 1,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "100",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_about_section",
+            "label": "About Section",
+            "name": "",
+            "aria-label": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placement": "top",
+            "endpoint": 0,
+            "selected": 0
+        },
+        {
+            "key": "field_about_heading_en",
+            "label": "About Heading (English)",
+            "name": "about_heading_en",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Section title",
+            "required": 1,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "100",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_about_body_en",
+            "label": "About Body (English)",
+            "name": "about_body_en",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "Description text",
+            "required": 1,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "100",
+                "class": "",
+                "id": ""
+            },
+            "rows": 3,
+            "default_value": "",
+            "new_lines": "",
+            "maxlength": "",
+            "placeholder": ""
+        },
+        {
+            "key": "field_about_quote_en",
+            "label": "About Highlight Quote (English)",
+            "name": "about_quote_en",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Highlighted quote",
+            "required": 1,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "100",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_about_heading_vi",
+            "label": "About Heading (Tiếng Việt)",
+            "name": "about_heading_vi",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Tiêu đề mục",
+            "required": 1,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "100",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_about_body_vi",
+            "label": "About Body (Tiếng Việt)",
+            "name": "about_body_vi",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "Văn bản mô tả",
+            "required": 1,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "100",
+                "class": "",
+                "id": ""
+            },
+            "rows": 3,
+            "default_value": "",
+            "new_lines": "",
+            "maxlength": "",
+            "placeholder": ""
+        },
+        {
+            "key": "field_about_quote_vi",
+            "label": "About Highlight Quote (Tiếng Việt)",
+            "name": "about_quote_vi",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Trích dẫn nổi bật",
+            "required": 1,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "100",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_about_heading_zh",
+            "label": "About Heading (中文)",
+            "name": "about_heading_zh",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "部分标题",
+            "required": 1,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "100",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_about_body_zh",
+            "label": "About Body (中文)",
+            "name": "about_body_zh",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "描述文本",
+            "required": 1,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "100",
+                "class": "",
+                "id": ""
+            },
+            "rows": 3,
+            "default_value": "",
+            "new_lines": "",
+            "maxlength": "",
+            "placeholder": ""
+        },
+        {
+            "key": "field_about_quote_zh",
+            "label": "About Highlight Quote (中文)",
+            "name": "about_quote_zh",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "突出显示的引用",
+            "required": 1,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "100",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_lead_form_section",
+            "label": "Lead Form Section",
+            "name": "",
+            "aria-label": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placement": "top",
+            "endpoint": 0,
+            "selected": 0
+        },
+        {
+            "key": "field_lead_form_title_en",
+            "label": "Lead Form Title (English)",
+            "name": "lead_form_title_en",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Form heading",
+            "required": 1,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "100",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_lead_form_subtitle_en",
+            "label": "Lead Form Subtitle (English)",
+            "name": "lead_form_subtitle_en",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Form subheading",
+            "required": 1,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "100",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_lead_form_submit_text_en",
+            "label": "Lead Form Submit Button Text (English)",
+            "name": "lead_form_submit_text_en",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Submit button text",
+            "required": 1,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "100",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_lead_form_title_vi",
+            "label": "Lead Form Title (Tiếng Việt)",
+            "name": "lead_form_title_vi",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Tiêu đề biểu mẫu",
+            "required": 1,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "100",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_lead_form_subtitle_vi",
+            "label": "Lead Form Subtitle (Tiếng Việt)",
+            "name": "lead_form_subtitle_vi",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Tiêu đề phụ của biểu mẫu",
+            "required": 1,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "100",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_lead_form_submit_text_vi",
+            "label": "Lead Form Submit Button Text (Tiếng Việt)",
+            "name": "lead_form_submit_text_vi",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Văn bản nút gửi",
+            "required": 1,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "100",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_lead_form_title_zh",
+            "label": "Lead Form Title (中文)",
+            "name": "lead_form_title_zh",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "表单标题",
+            "required": 1,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "100",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_lead_form_subtitle_zh",
+            "label": "Lead Form Subtitle (中文)",
+            "name": "lead_form_subtitle_zh",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "表单副标题",
+            "required": 1,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "100",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_lead_form_submit_text_zh",
+            "label": "Lead Form Submit Button Text (中文)",
+            "name": "lead_form_submit_text_zh",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "提交按钮文本",
+            "required": 1,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "100",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "site-setting"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "left",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "Static homepage content with support for 3 languages: English, Vietnamese, Chinese",
+    "show_in_rest": 0,
+    "display_title": "",
+    "allow_ai_access": false,
+    "ai_description": ""
+}

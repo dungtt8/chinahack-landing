@@ -1,0 +1,122 @@
+name: Deploy WordPress
+
+# Validates the WordPress code/content in this repo, then ships it to the VPS over SSH and deploys it
+# (deploy/wp-landing/ship.sh: tar over ssh, no git or GitHub key on the server; deploy.sh on the VPS
+# builds the image, restarts the container, provisions WordPress and syncs the JSON content).
+#
+# Same secrets as the other deploy workflows: SSH_HOST, SSH_PORT, SSH_USER, SSH_PRIVATE_KEY,
+# SSH_KNOWN_HOSTS. Repository variable WP_URL (e.g. https://admin-chinahack.gb.edu.vn) enables the
+# post-deploy REST check.
+#
+# Runs on pushes to main that touch the WordPress files (so merging this file into main deploys once).
+# "Run workflow" (workflow_dispatch) only exists after this file is on the default branch; to try a
+# branch on the server before merging, run deploy/wp-landing/ship.sh from your machine instead.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "deploy/wp-landing/**"
+      - "wordpress-theme/theme/**"
+      - "wordpress-theme/next-revalidate/**"
+      - ".github/workflows/deploy-wordpress.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Never run two deploys at once, and never cancel one that is in progress.
+concurrency:
+  group: deploy-wordpress
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    name: Validate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Content JSON
+        run: node deploy/wp-landing/wp/validate-content.mjs
+
+      - name: Manifest and ACF JSON
+        run: |
+          set -euo pipefail
+          for f in deploy/wp-landing/wp/plugins.json deploy/wp-landing/wp/options.json; do
+            node -e "JSON.parse(require('fs').readFileSync(process.argv[1],'utf8'))" "$f"
+            echo "ok $f"
+          done
+          shopt -s nullglob
+          for f in wordpress-theme/theme/acf-json/*.json; do
+            node -e "JSON.parse(require('fs').readFileSync(process.argv[1],'utf8'))" "$f"
+            echo "ok $f"
+          done
+
+      - name: Shell scripts
+        run: |
+          set -euo pipefail
+          for f in deploy/wp-landing/*.sh deploy/wp-landing/ch-provision; do
+            bash -n "$f"
+            echo "ok $f"
+          done
+
+      - name: PHP syntax
+        run: |
+          set -euo pipefail
+          find deploy/wp-landing/wp deploy/wp-landing/wp-hardening wordpress-theme/theme wordpress-theme/next-revalidate -name '*.php' -print0 \
+            | xargs -0 -n1 php -l
+
+  deploy:
+    name: Deploy to VPS
+    needs: validate
+    if: github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    # Add required reviewers to this environment in the repository settings to gate production deploys.
+    environment: production
+    steps:
+      # ship.sh lists the files with `git ls-files`, so only the paths it sends are needed.
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: |
+            deploy/wp-landing
+            wordpress-theme/theme
+            wordpress-theme/next-revalidate
+
+      - name: Configure SSH
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+
+      - name: Ship the code, then deploy
+        env:
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_PORT: ${{ secrets.SSH_PORT }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+        run: |
+          ./deploy/wp-landing/ship.sh "$SSH_USER@$SSH_HOST" \
+            --port "$SSH_PORT" --identity ~/.ssh/deploy_key --sha "$GITHUB_SHA"
+
+      - name: Check the REST API is up
+        env:
+          WP_URL: ${{ vars.WP_URL }}
+        run: |
+          set -euo pipefail
+          if [ -z "$WP_URL" ]; then
+            echo "WP_URL variable not set, skipping the REST check."
+            exit 0
+          fi
+          for attempt in 1 2 3 4 5; do
+            code="$(curl -s -o /dev/null -w '%{http_code}' "$WP_URL/wp-json/wp/v2/university?per_page=1" || true)"
+            echo "attempt $attempt: HTTP $code"
+            [ "$code" = "200" ] && exit 0
+            sleep 10
+          done
+          echo "REST API did not return 200 after the deploy." >&2
+          exit 1

@@ -1,0 +1,73 @@
+#!/usr/bin/env bash
+# pre-commit: before a commit that touches the content JSON (deploy/wp-landing/wp/content/*.json), export
+# what is LIVE on the server and compare it with the files being committed. If someone edited content on the
+# site (wp-admin) since the last commit, committing your version would overwrite their work on the next
+# deploy, so the commit is stopped and you are told how to pull their changes in first.
+#
+# Enable once per clone:  deploy/wp-landing/install-hooks.sh
+# Settings (environment):  CH_SSH_TARGET (default wp-vps)   CH_REMOTE_DIR (default /opt/chinahack-landing)
+# Skip once:               CH_SKIP_EXPORT_CHECK=1 git commit ...     (or git commit --no-verify)
+set -euo pipefail
+
+CONTENT="deploy/wp-landing/wp/content"
+staged="$(git diff --cached --name-only --diff-filter=ACMR -- "$CONTENT" | grep '\.json$' || true)"
+[ -n "$staged" ] || exit 0   # the commit does not touch content JSON
+
+if [ "${CH_SKIP_EXPORT_CHECK:-}" = "1" ]; then
+  echo "pre-commit: live content check skipped (CH_SKIP_EXPORT_CHECK=1)" >&2
+  exit 0
+fi
+
+ROOT="$(git rev-parse --show-toplevel)"
+TARGET="${CH_SSH_TARGET:-wp-vps}"
+REMOTE_DIR="${CH_REMOTE_DIR:-/opt/chinahack-landing}"
+TMP="$(mktemp -d "${TMPDIR:-/tmp}/ch-content.XXXXXX")"
+trap 'rm -rf "$TMP"' EXIT
+mkdir -p "$TMP/base" "$TMP/mine" "$TMP/live"
+
+# base = last commit, mine = what is staged
+for f in $staged; do
+  name="$(basename "$f")"
+  git show ":$f" > "$TMP/mine/$name"
+  if git cat-file -e "HEAD:$f" 2>/dev/null; then git show "HEAD:$f" > "$TMP/base/$name"; fi
+done
+
+echo "pre-commit: exporting the live content from $TARGET to compare it with your commit..." >&2
+if ! ssh -o BatchMode=yes -o ConnectTimeout=10 "$TARGET" \
+      "cd '$REMOTE_DIR/deploy/wp-landing' && ./deploy.sh export-content --stdout" 2>"$TMP/ssh.err" \
+      | tar -xf - -C "$TMP/live"; then
+  cat "$TMP/ssh.err" >&2 || true
+  cat >&2 <<MSG
+
+pre-commit: could not export the live content from '$TARGET', so the commit was stopped.
+  - check that 'ssh $TARGET' works (set CH_SSH_TARGET / CH_REMOTE_DIR if yours differ), or
+  - skip the check once:  CH_SKIP_EXPORT_CHECK=1 git commit ...
+MSG
+  exit 1
+fi
+
+set +e
+report="$(node "$ROOT/deploy/wp-landing/wp/content-merge.mjs" check "$TMP/base" "$TMP/mine" "$TMP/live")"
+rc=$?
+set -e
+
+case "$rc" in
+  0) echo "pre-commit: your content matches what is live (apart from your own changes). OK." >&2; exit 0 ;;
+  1|2)
+    echo "$report" >&2
+    if [ "$rc" -eq 2 ]; then
+      echo "" >&2
+      echo "pre-commit: stopped. The site has content changes that conflict with yours (marked CONFLICT)." >&2
+    else
+      echo "" >&2
+      echo "pre-commit: stopped. The site has content changes that are not in your commit." >&2
+    fi
+    cat >&2 <<'MSG'
+  1. deploy/wp-landing/pull-content.sh      takes the site's changes into your working tree (yours are kept)
+  2. review with git diff, resolve any CONFLICT by hand, git add the files
+  3. commit again
+To commit anyway (the next deploy will overwrite those site edits):  CH_SKIP_EXPORT_CHECK=1 git commit ...
+MSG
+    exit 1 ;;
+  *) echo "pre-commit: the comparison script failed (exit $rc)." >&2; exit 1 ;;
+esac

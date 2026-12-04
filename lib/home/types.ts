@@ -89,6 +89,8 @@ export interface ServicePlan {
 export interface UniversityLogo {
     id: string;
     name: string;
+    /** Per-language names (ACF name / name_en / name_zh); missing languages fall back to `name`. */
+    names?: Partial<Record<"vi" | "en" | "zh", string>>;
     logo: string;
 }
 
@@ -127,6 +129,8 @@ export interface LeadFormPayload {
     phone: string;
     gpa: string;
     note?: string;
+    /** Honeypot: real users leave it empty. */
+    website?: string;
 }
 
 export interface LocalizedString {

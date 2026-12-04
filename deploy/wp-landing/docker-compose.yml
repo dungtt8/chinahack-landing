@@ -1,0 +1,97 @@
+# Standalone compose project for the "landing" WordPress (admin-chinahack).
+#
+# It re-uses, as EXTERNAL resources, everything that holds state or routing, so no data is copied:
+#   - the existing wp-content volume   (LANDING_VOLUME)
+#   - the existing Traefik network     (WEB_NETWORK)
+#   - the existing DB/Redis network    (INTERNAL_NETWORK) -> the shared `mariadb` and `redis` hostnames
+# The database lives in the shared mariadb container and is not touched by this project.
+name: wp-landing
+
+services:
+  wp_landing:
+    build:
+      context: .
+      # Code that ships inside the image; the repo is the single source of truth.
+      additional_contexts:
+        theme: ../../wordpress-theme/theme
+        nextrevalidate: ../../wordpress-theme/next-revalidate
+    image: wp-landing:6.6
+    container_name: ${WP_CONTAINER:-wp_landing}
+    restart: unless-stopped
+    mem_limit: 600m
+    environment:
+      WORDPRESS_DB_HOST: mariadb:3306
+      WORDPRESS_DB_NAME: ${LANDING_DB_NAME}
+      WORDPRESS_DB_USER: ${LANDING_DB_USER}
+      WORDPRESS_DB_PASSWORD: ${LANDING_DB_PASSWORD}
+      WORDPRESS_TABLE_PREFIX: ${LANDING_TABLE_PREFIX}
+      # Read by ch-entrypoint / ch-provision
+      WP_THEME_SLUG: ${WP_THEME_SLUG:-nextjs-headless}
+      NEXTJS_URL: ${NEXTJS_URL:-}
+      WORDPRESS_WEBHOOK_SECRET: ${WORDPRESS_WEBHOOK_SECRET:-}
+      # Optional: set the 8 WORDPRESS_*_KEY / *_SALT values in .env to keep users logged in across the switch.
+      WORDPRESS_AUTH_KEY: ${WORDPRESS_AUTH_KEY:-}
+      WORDPRESS_SECURE_AUTH_KEY: ${WORDPRESS_SECURE_AUTH_KEY:-}
+      WORDPRESS_LOGGED_IN_KEY: ${WORDPRESS_LOGGED_IN_KEY:-}
+      WORDPRESS_NONCE_KEY: ${WORDPRESS_NONCE_KEY:-}
+      WORDPRESS_AUTH_SALT: ${WORDPRESS_AUTH_SALT:-}
+      WORDPRESS_SECURE_AUTH_SALT: ${WORDPRESS_SECURE_AUTH_SALT:-}
+      WORDPRESS_LOGGED_IN_SALT: ${WORDPRESS_LOGGED_IN_SALT:-}
+      WORDPRESS_NONCE_SALT: ${WORDPRESS_NONCE_SALT:-}
+      WORDPRESS_CONFIG_EXTRA: |
+        define('WP_REDIS_HOST', 'redis');
+        /* Must differ between instances that share the Redis server, or their caches mix. */
+        define('WP_REDIS_PREFIX', '${REDIS_PREFIX:-landing_site_}');
+        define('WP_REDIS_DATABASE', 0);
+        define('WP_MEMORY_LIMIT', '256M');
+        /* CORS origin of the Next.js frontend (was a placeholder in the old file). */
+        define('WP_HEADLESS_FRONTEND_ORIGIN', '${FRONTEND_ORIGIN:-https://chinahack.gb.edu.vn}');
+        /* Test copies only (BLOCK_OUTBOUND_HTTP=1): stop WordPress from calling out to anything but
+           wordpress.org. A cloned database still holds the production webhook/deploy-hook URLs
+           (next-revalidate, wp-jamstack-deployments); this keeps the copy from triggering them. */
+        if ('${BLOCK_OUTBOUND_HTTP:-0}' === '1') {
+          define('WP_HTTP_BLOCK_EXTERNAL', true);
+          define('WP_ACCESSIBLE_HOSTS', 'api.wordpress.org,*.wordpress.org,downloads.wordpress.org');
+        }
+        /* --- Security hardening --- */
+        define('DISALLOW_FILE_EDIT', true);
+        define('FORCE_SSL_ADMIN', true);
+        define('WP_AUTO_UPDATE_CORE', 'minor');
+        define('DISABLE_WP_CRON', true);
+    volumes:
+      - wp_landing_content:/var/www/html/wp-content
+      - ./wp-hardening/security-hardening.php:/var/www/html/wp-content/mu-plugins/security-hardening.php:ro
+      - ./php-config/custom-php-landing.ini:/usr/local/etc/php/conf.d/zz-custom-php.ini:ro
+    networks:
+      - web
+      - internal_net
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS -o /dev/null -H 'X-Forwarded-Proto: https' http://localhost/wp-login.php || exit 1"]
+      interval: 15s
+      timeout: 10s
+      retries: 5
+      start_period: 40s
+    labels:
+      # Changes when a bind-mounted file changes, so compose recreates the container (set by deploy.sh).
+      - "ch.config-hash=${CONFIG_HASH:-none}"
+      - "traefik.enable=true"
+      - "traefik.docker.network=web"
+      - "traefik.http.routers.${TRAEFIK_NAME:-landing}.rule=Host(`${LANDING_DOMAIN}`)"
+      - "traefik.http.routers.${TRAEFIK_NAME:-landing}.entrypoints=websecure"
+      - "traefik.http.routers.${TRAEFIK_NAME:-landing}.tls.certresolver=letsencrypt"
+      - "traefik.http.routers.${TRAEFIK_NAME:-landing}.tls.options=modern@file"
+      - "traefik.http.services.${TRAEFIK_NAME:-landing}.loadbalancer.server.port=80"
+      - "traefik.http.routers.${TRAEFIK_NAME:-landing}.middlewares=secure-headers@file,login-ratelimit@file"
+
+networks:
+  web:
+    external: true
+    name: ${WEB_NETWORK}
+  internal_net:
+    external: true
+    name: ${INTERNAL_NETWORK}
+
+volumes:
+  wp_landing_content:
+    external: true
+    name: ${LANDING_VOLUME}

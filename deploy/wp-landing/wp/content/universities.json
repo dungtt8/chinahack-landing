@@ -1,0 +1,169 @@
+{
+  "post_type": "university",
+  "adopt": true,
+  "prune": false,
+  "items": [
+    {
+      "key": "huazhong-university-of-science-and-technology",
+      "title": "ĐH KHCN Hoa Trung (Vũ Hán)",
+      "status": "publish",
+      "order": 1,
+      "fields": {
+        "name": "ĐH KHCN Hoa Trung (Vũ Hán)",
+        "name_en": "Huazhong University of Science and Technology",
+        "name_zh": "华中科技大学"
+      }
+    },
+    {
+      "key": "beijing-institute-of-technology",
+      "title": "ĐH Công nghệ Bắc Kinh",
+      "status": "publish",
+      "order": 2,
+      "fields": {
+        "name": "ĐH Công nghệ Bắc Kinh",
+        "name_en": "Beijing Institute of Technology",
+        "name_zh": "北京理工大学"
+      }
+    },
+    {
+      "key": "tsinghua-university",
+      "title": "ĐH Thanh Hoa",
+      "status": "publish",
+      "order": 3,
+      "fields": {
+        "name_en": "Tsinghua University",
+        "name_zh": "清华大学"
+      }
+    },
+    {
+      "key": "peking-university",
+      "title": "ĐH Bắc Kinh",
+      "status": "publish",
+      "order": 4,
+      "fields": {
+        "name_en": "Peking University",
+        "name_zh": "北京大学"
+      }
+    },
+    {
+      "key": "fudan-university",
+      "title": "ĐH Phúc Đán",
+      "status": "publish",
+      "order": 5,
+      "fields": {
+        "name_en": "Fudan University",
+        "name_zh": "复旦大学"
+      }
+    },
+    {
+      "key": "nanjing-normal-university",
+      "title": "ĐH Sư phạm Nam Kinh",
+      "status": "publish",
+      "order": 6,
+      "fields": {
+        "name_en": "Nanjing Normal University",
+        "name_zh": "南京师范大学"
+      }
+    },
+    {
+      "key": "nankai-university",
+      "title": "ĐH Nam Khai",
+      "status": "publish",
+      "order": 7,
+      "fields": {
+        "name_en": "Nankai University",
+        "name_zh": "南开大学"
+      }
+    },
+    {
+      "key": "chongqing-university",
+      "title": "ĐH Trùng Khánh",
+      "status": "publish",
+      "order": 8,
+      "fields": {
+        "name_en": "Chongqing University",
+        "name_zh": "重庆大学"
+      }
+    },
+    {
+      "key": "central-university-of-finance-and-economics",
+      "title": "ĐH TC-KT Trung ương",
+      "status": "publish",
+      "order": 9,
+      "fields": {
+        "name_en": "Central University of Finance and Economics",
+        "name_zh": "中央财经大学"
+      }
+    },
+    {
+      "key": "shanghai-university-of-finance-and-economics",
+      "title": "ĐH TC-KT Thượng Hải",
+      "status": "publish",
+      "order": 10,
+      "fields": {
+        "name_en": "Shanghai University of Finance and Economics",
+        "name_zh": "上海财经大学"
+      }
+    },
+    {
+      "key": "beijing-university-of-technology",
+      "title": "ĐH Công nghệ Bắc Kinh",
+      "status": "publish",
+      "order": 11,
+      "fields": {
+        "name_en": "Beijing University of Technology",
+        "name_zh": "北京工业大学"
+      }
+    },
+    {
+      "key": "university-of-international-business-and-economics-uibe",
+      "title": "ĐH KT & Thương mại QT (UIBE)",
+      "status": "publish",
+      "order": 12,
+      "fields": {
+        "name_en": "University of International Business and Economics (UIBE)",
+        "name_zh": "对外经济贸易大学（UIBE）"
+      }
+    },
+    {
+      "key": "sun-yat-sen-university",
+      "title": "ĐH Trung Sơn",
+      "status": "publish",
+      "order": 13,
+      "fields": {
+        "name_en": "Sun Yat-sen University",
+        "name_zh": "中山大学"
+      }
+    },
+    {
+      "key": "tianjin-university",
+      "title": "ĐH Thiên Tân",
+      "status": "publish",
+      "order": 14,
+      "fields": {
+        "name_en": "Tianjin University",
+        "name_zh": "天津大学"
+      }
+    },
+    {
+      "key": "jiangnan-university",
+      "title": "ĐH Giang Nam",
+      "status": "publish",
+      "order": 15,
+      "fields": {
+        "name_en": "Jiangnan University",
+        "name_zh": "江南大学"
+      }
+    },
+    {
+      "key": "southwest-university",
+      "title": "ĐH Tây Nam",
+      "status": "publish",
+      "order": 16,
+      "fields": {
+        "name_en": "Southwest University",
+        "name_zh": "西南大学"
+      }
+    }
+  ]
+}
