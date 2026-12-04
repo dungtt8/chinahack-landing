@@ -1,0 +1,515 @@
+{
+    "key": "group_6a303fbded768",
+    "title": "Thông tin chi tiết Mentor",
+    "fields": [
+        {
+            "key": "field_6a303fbf00001",
+            "label": "Tên Mentor",
+            "name": "name",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Tên của mentor (chung cho tất cả ngôn ngữ)",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_6a303fbf00002",
+            "label": "Ảnh Avatar",
+            "name": "avatar",
+            "aria-label": "",
+            "type": "image",
+            "instructions": "Ảnh hồ sơ (chung cho tất cả ngôn ngữ)",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "url",
+            "preview_size": "medium",
+            "library": "all",
+            "allow_in_bindings": 0,
+            "min_width": 0,
+            "min_height": 0,
+            "min_size": 0,
+            "max_width": 0,
+            "max_height": 0,
+            "max_size": 0,
+            "mime_types": ""
+        },
+        {
+            "key": "field_6a303fbfae9ff",
+            "label": "Chức danh / Vai trò (English)",
+            "name": "role_en",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "placeholder": "e.g., Academic Advisor",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_6a303fbfae9f1",
+            "label": "Chức danh / Vai trò (Vietnamese)",
+            "name": "role_vi",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "placeholder": "VD: Cố vấn học thuật",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_6a303fbfae9f2",
+            "label": "Chức danh / Vai trò (Chinese)",
+            "name": "role_zh",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "placeholder": "例如：学术顾问",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_6a30405eaea00",
+            "label": "Headline (English)",
+            "name": "headline_en",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "placeholder": "Brief specialty description",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_6a30405eaea01",
+            "label": "Headline (Vietnamese)",
+            "name": "headline_vi",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "placeholder": "Mô tả chuyên môn ngắn",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_6a30405eaea02",
+            "label": "Headline (Chinese)",
+            "name": "headline_zh",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "placeholder": "简短的专业描述",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_6a3040c1aea02",
+            "label": "Tiểu sử ngắn (English)",
+            "name": "short_bio_en",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "rows": 3,
+            "placeholder": "One sentence about the mentor",
+            "new_lines": ""
+        },
+        {
+            "key": "field_6a3040c1aea03",
+            "label": "Tiểu sử ngắn (Vietnamese)",
+            "name": "short_bio_vi",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "rows": 3,
+            "placeholder": "Một câu về mentor",
+            "new_lines": ""
+        },
+        {
+            "key": "field_6a3040c1aea04",
+            "label": "Tiểu sử ngắn (Chinese)",
+            "name": "short_bio_zh",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "rows": 3,
+            "placeholder": "关于导师的一句话",
+            "new_lines": ""
+        },
+        {
+            "key": "field_6a3040d0aea03",
+            "label": "Tiểu sử đầy đủ (English)",
+            "name": "full_bio_en",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "rows": 5,
+            "placeholder": "Detailed background and experience",
+            "new_lines": ""
+        },
+        {
+            "key": "field_6a3040d0aea04",
+            "label": "Tiểu sử đầy đủ (Vietnamese)",
+            "name": "full_bio_vi",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "rows": 5,
+            "placeholder": "Chi tiết quá trình và kinh nghiệm",
+            "new_lines": ""
+        },
+        {
+            "key": "field_6a3040d0aea05",
+            "label": "Tiểu sử đầy đủ (Chinese)",
+            "name": "full_bio_zh",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "rows": 5,
+            "placeholder": "详细的背景和经验",
+            "new_lines": ""
+        },
+        {
+            "key": "field_6a3040e3aea04",
+            "label": "Trích dẫn / Quote (English)",
+            "name": "quote_en",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "rows": 2,
+            "placeholder": "Inspirational quote or philosophy",
+            "new_lines": ""
+        },
+        {
+            "key": "field_6a3040e3aea05",
+            "label": "Trích dẫn / Quote (Vietnamese)",
+            "name": "quote_vi",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "rows": 2,
+            "placeholder": "Câu nói hoặc triết lý của mentor",
+            "new_lines": ""
+        },
+        {
+            "key": "field_6a3040e3aea06",
+            "label": "Trích dẫn / Quote (Chinese)",
+            "name": "quote_zh",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "rows": 2,
+            "placeholder": "励志的引言或哲学",
+            "new_lines": ""
+        },
+        {
+            "key": "field_6a304150aea05",
+            "label": "Focus Areas (English)",
+            "name": "focus_areas_en",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "One per line",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "rows": 3,
+            "placeholder": "Area 1\nArea 2\nArea 3",
+            "new_lines": ""
+        },
+        {
+            "key": "field_6a304150aea06",
+            "label": "Focus Areas (Vietnamese)",
+            "name": "focus_areas_vi",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "Một dòng một lĩnh vực",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "rows": 3,
+            "placeholder": "Lĩnh vực 1\nLĩnh vực 2\nLĩnh vực 3",
+            "new_lines": ""
+        },
+        {
+            "key": "field_6a304150aea07",
+            "label": "Focus Areas (Chinese)",
+            "name": "focus_areas_zh",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "每行一个领域",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "rows": 3,
+            "placeholder": "领域 1\n领域 2\n领域 3",
+            "new_lines": ""
+        },
+        {
+            "key": "field_6a30419daea06",
+            "label": "Thành tựu (English)",
+            "name": "achievements_en",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "One per line",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "rows": 4,
+            "placeholder": "Achievement 1\nAchievement 2\nAchievement 3\nAchievement 4",
+            "new_lines": ""
+        },
+        {
+            "key": "field_6a30419daea07",
+            "label": "Thành tựu (Vietnamese)",
+            "name": "achievements_vi",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "Một dòng một thành tích",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "rows": 4,
+            "placeholder": "Thành tích 1\nThành tích 2\nThành tích 3\nThành tích 4",
+            "new_lines": ""
+        },
+        {
+            "key": "field_6a30419daea08",
+            "label": "Thành tựu (Chinese)",
+            "name": "achievements_zh",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "每行一个成就",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "rows": 4,
+            "placeholder": "成就 1\n成就 2\n成就 3\n成就 4",
+            "new_lines": ""
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "mentor"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "Thông tin mentor đa ngôn ngữ (Tên & Avatar chung, các trường khác có 3 phiên bản: English, Vietnamese, Chinese)",
+    "show_in_rest": 1,
+    "display_title": "",
+    "allow_ai_access": false,
+    "ai_description": ""
+}

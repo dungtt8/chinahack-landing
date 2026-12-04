@@ -1,0 +1,192 @@
+{
+    "key": "group_success_stories",
+    "title": "Success Story Details",
+    "fields": [
+        {
+            "key": "field_student_name",
+            "label": "Student Name",
+            "name": "student_name",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Full name of the student (shared across all languages)",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": "",
+            "maxlength": ""
+        },
+        {
+            "key": "field_avatar",
+            "label": "Student Photo",
+            "name": "avatar",
+            "aria-label": "",
+            "type": "image",
+            "instructions": "Profile photo of the student (shared across all languages)",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "100",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "url",
+            "preview_size": "medium",
+            "library": "all",
+            "min_width": "",
+            "min_height": "",
+            "min_size": "",
+            "max_width": "",
+            "max_height": "",
+            "max_size": "",
+            "mime_types": ""
+        },
+        {
+            "key": "field_quote_en",
+            "label": "Student Quote (English)",
+            "name": "quote_en",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "Brief quote or testimonial from the student",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "100",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "placeholder": "",
+            "maxlength": 500,
+            "rows": 4,
+            "new_lines": ""
+        },
+        {
+            "key": "field_quote_vi",
+            "label": "Student Quote (Vietnamese)",
+            "name": "quote_vi",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "Lời tâm sự của học sinh (Tiếng Việt)",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "100",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "placeholder": "",
+            "maxlength": 500,
+            "rows": 4,
+            "new_lines": ""
+        },
+        {
+            "key": "field_quote_zh",
+            "label": "Student Quote (Chinese)",
+            "name": "quote_zh",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "学生的感言（中文）",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "100",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "placeholder": "",
+            "maxlength": 500,
+            "rows": 4,
+            "new_lines": ""
+        },
+        {
+            "key": "field_outcome_en",
+            "label": "Outcome / Achievement (English)",
+            "name": "outcome_en",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "Result or achievement gained (e.g., scholarship received, university admission)",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "100",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "placeholder": "",
+            "maxlength": 500,
+            "rows": 4,
+            "new_lines": ""
+        },
+        {
+            "key": "field_outcome_vi",
+            "label": "Outcome / Achievement (Vietnamese)",
+            "name": "outcome_vi",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "Kết quả hoặc thành tích đạt được (VD: Nhận học bổng, Trúng tuyển đại học)",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "100",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "placeholder": "",
+            "maxlength": 500,
+            "rows": 4,
+            "new_lines": ""
+        },
+        {
+            "key": "field_outcome_zh",
+            "label": "Outcome / Achievement (Chinese)",
+            "name": "outcome_zh",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "取得的结果或成就（例如：获得奖学金、大学录取）",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "100",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "placeholder": "",
+            "maxlength": 500,
+            "rows": 4,
+            "new_lines": ""
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "success-story"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "Multilingual success story fields (student_name & avatar shared, quote & outcome in 3 languages)",
+    "show_in_rest": 1,
+    "display_title": "",
+    "allow_ai_access": false,
+    "ai_description": ""
+}

@@ -1,3 +1,25 @@
 {
-  "options": {}
+    "options": {
+        "blogname": "revonexus-dhtq",
+        "blogdescription": "",
+        "timezone_string": "",
+        "gmt_offset": "0",
+        "WPLANG": "vi",
+        "date_format": "j F, Y",
+        "time_format": "g:i a",
+        "start_of_week": "1",
+        "permalink_structure": "/%postname%/",
+        "category_base": "",
+        "tag_base": "",
+        "show_on_front": "posts",
+        "page_on_front": "0",
+        "page_for_posts": "0",
+        "default_comment_status": "open",
+        "default_ping_status": "open",
+        "comment_registration": "0",
+        "blog_public": "1",
+        "posts_per_page": "10",
+        "users_can_register": "0",
+        "default_role": "subscriber"
+    }
 }
