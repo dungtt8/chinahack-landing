@@ -2,7 +2,7 @@
 /**
  * ACF field groups read by the Next.js homepage (lib/wordpress.ts):
  *   - success_story : student_name, avatar, quote_{vi,en,zh}, outcome_{vi,en,zh}
- *   - university    : name, name_{en,zh}, logo
+ *   - university    : name_{en,zh} (name and logo come from acf-json/group_universities.json)
  *   - landing_section : copy_all, copy_{vi,en,zh}  (JSON text for the homepage sections)
  *
  * Loaded from functions.php on `acf/init`. `show_in_rest` is required so the values appear
@@ -41,15 +41,15 @@ acf_add_local_field_group([
     'location'     => [[['param' => 'post_type', 'operator' => '==', 'value' => 'success_story']]],
 ]);
 
+// The university group that already exists on the site (acf-json/group_universities.json) provides
+// `name` and `logo`; this one only adds the per-language names, so no field appears twice.
 acf_add_local_field_group([
     'key'          => 'group_landing_university',
-    'title'        => 'University (homepage)',
+    'title'        => 'University (extra languages)',
     'show_in_rest' => 1,
     'fields'       => [
-        $ch_text('field_lu_name', 'Name (Vietnamese)', 'name', 'Shown on /vi. Falls back to the post title.'),
-        $ch_text('field_lu_name_en', 'Name (English)', 'name_en', 'Shown on /en.'),
+        $ch_text('field_lu_name_en', 'Name (English)', 'name_en', 'Shown on /en. `name` (the existing field) is shown on /vi.'),
         $ch_text('field_lu_name_zh', 'Name (Chinese)', 'name_zh', 'Shown on /zh.'),
-        $ch_text('field_lu_logo', 'Logo', 'logo', 'Optional (URL).', 'image', ['return_format' => 'url', 'preview_size' => 'thumbnail']),
     ],
     'location'     => [[['param' => 'post_type', 'operator' => '==', 'value' => 'university']]],
 ]);
