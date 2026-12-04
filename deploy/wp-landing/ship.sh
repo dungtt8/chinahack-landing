@@ -2,7 +2,7 @@
 # Ships the WordPress code of this checkout to the VPS over SSH (a tar stream, no git on the server)
 # and, unless told otherwise, runs deploy.sh there. Used by the GitHub Actions workflow and by hand.
 #
-#   ./ship.sh user@host|alias [--port N] [--identity ~/.ssh/key] [--remote-dir /opt/chinahack/app]
+#   ./ship.sh user@host|alias [--port N] [--identity ~/.ssh/key] [--remote-dir /opt/chinahack-landing]
 #                       [--sha <commit>] [--no-deploy]
 #
 #   --no-deploy   only copy the files (first-time setup, before clone-data.sh)
@@ -15,7 +15,7 @@ set -euo pipefail
 
 usage() { sed -n '2,12p' "$0" | sed 's/^# \{0,1\}//'; }
 
-target=""; port=""; identity=""; remote_dir="/opt/chinahack/app"; sha=""; deploy=1
+target=""; port=""; identity=""; remote_dir="/opt/chinahack-landing"; sha=""; deploy=1
 while [ $# -gt 0 ]; do
   case "$1" in
     --port) port="${2:?--port needs a value}"; shift 2 ;;
