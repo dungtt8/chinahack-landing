@@ -7,12 +7,12 @@
         },
         {
             "slug": "all-in-one-wp-migration",
-            "active": true,
+            "active": false,
             "version": "7.109"
         },
         {
             "slug": "hello",
-            "active": true,
+            "active": false,
             "version": "1.7.2"
         },
         {
@@ -52,7 +52,7 @@
         },
         {
             "slug": "wp-graphql",
-            "active": true,
+            "active": false,
             "version": "2.19.0"
         }
     ]
