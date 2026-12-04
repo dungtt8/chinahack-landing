@@ -976,6 +976,10 @@ interface WPLandingSectionRecord {
 }
 
 function parseJsonObject(value: unknown): Record<string, unknown> | null {
+  // ACF returns a textarea as a string, but a value that was saved as an array comes back as an object.
+  if (value && typeof value === "object" && !Array.isArray(value)) {
+    return value as Record<string, unknown>;
+  }
   if (typeof value !== "string" || !value.trim()) return null;
   try {
     const parsed: unknown = JSON.parse(value);
@@ -1003,7 +1007,9 @@ export async function getLandingSections(): Promise<LandingOverrides> {
     for (const [layer, field] of [["all", "copy_all"], ["vi", "copy_vi"], ["en", "copy_en"], ["zh", "copy_zh"]] as const) {
       const parsed = parseJsonObject(acf[field]);
       if (parsed) overrides[layer][key] = parsed;
-      else if (readString(acf[field])) console.warn(`[landing] ${key}.${field} is not a valid JSON object, ignored`);
+      else if (acf[field] !== undefined && acf[field] !== null && acf[field] !== "") {
+        console.warn(`[landing] ${key}.${field} is not a valid JSON object, ignored`);
+      }
     }
   }
   return overrides;
