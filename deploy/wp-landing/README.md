@@ -32,7 +32,7 @@ Trên VPS mã nằm ở `/opt/chinahack-landing` (không phải bản clone git)
 ./deploy.sh --yes        # như trên, không hỏi (CI dùng)
 ./deploy.sh plan         # chỉ xem sẽ thay đổi gì
 ./deploy.sh export       # chụp plugin/option/ACF đang chạy vào repo để commit
-./deploy.sh export-content [post_type ...]   # xuất bài đang có ra wp/content/*.json
+./deploy.sh export-content [post_type ...]   # xuất nội dung đang chạy ra wp/content/*.json (mặc định: các loại đã có file)
 ```
 
 Trước khi push, kiểm tra JSON nội dung: `node deploy/wp-landing/wp/validate-content.mjs`.
@@ -42,6 +42,16 @@ Trước khi push, kiểm tra JSON nội dung: `node deploy/wp-landing/wp/valida
 - Mỗi file trong `wp/content/` là một nhóm bài. Mỗi mục có `key` cố định (không đổi), `title`, `fields`...
 - Mỗi lần deploy: tạo bài mới, và chỉ cập nhật bài khi mục JSON đó đổi. Bài tạo tay trong wp-admin không bị đụng. `"prune": true` để đưa bài bị xóa khỏi JSON vào thùng rác.
 - Các section trang chủ nằm trong `landing-sections.json` (post type `landing_section`). Ô ACF `copy_all`, `copy_vi`, `copy_en`, `copy_zh` chứa JSON cùng cấu trúc với `lib/home/landing-copy.ts`. Khóa lạ hoặc sai kiểu bị bỏ qua, nội dung có sẵn trong code là dự phòng.
+
+### Người làm nội dung sửa trong wp-admin thì sao
+
+Sửa trong wp-admin được giữ qua các lần deploy, **trừ khi** có người sửa đúng mục đó trong file JSON rồi deploy (khi đó file JSON thắng). Để không ghi đè công sức của người làm nội dung:
+
+- **Trước khi sửa JSON**, kéo bản đang chạy về: `deploy/wp-landing/pull-content.sh` (mục sửa/thêm/xóa trên site được lấy về, mục bạn đã sửa được giữ, mục sửa cả hai phía báo `CONFLICT`). Xem `git diff`, rồi commit.
+- **Hook pre-commit tự kiểm tra** khi commit đụng `wp/content/*.json`: xuất nội dung đang chạy từ server rồi so từng mục (3 chiều: bản đã commit, bản sắp commit, bản đang chạy). Site có thay đổi chưa có trong commit thì commit bị dừng và hướng dẫn chạy `pull-content.sh`. Không kết nối được server thì cũng dừng. Bỏ qua một lần: `CH_SKIP_EXPORT_CHECK=1 git commit ...`.
+- **Bật hook một lần cho mỗi bản clone:** `deploy/wp-landing/install-hooks.sh` (đặt `core.hooksPath`). Cần `ssh wp-vps` chạy được; đổi bằng `CH_SSH_TARGET` và `CH_REMOTE_DIR` (mặc định `wp-vps` và `/opt/chinahack-landing`).
+- `export-content` ghi đúng file đang có cho từng loại bài, giữ `key`, `order`, thiết lập của file, và đưa các ô JSON của section về dạng object dễ đọc. Muốn đưa một loại bài mới vào quản lý, gọi tên nó: `./deploy.sh export-content mentor`.
+- Mục xóa trong wp-admin (thùng rác) mà vẫn còn trong JSON sẽ được khôi phục ở lần deploy sau; xóa thật thì xóa khỏi file JSON.
 
 ## Chuyển sang WordPress mới
 

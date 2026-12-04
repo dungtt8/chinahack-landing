@@ -7,7 +7,11 @@
 #   ./deploy.sh plan         show what provisioning would change on the running container
 #   ./deploy.sh export       capture the live plugins / options / ACF groups into the repo, to commit
 #   ./deploy.sh export-content [post_type ...]
-#                            dump existing posts (default: university success-story mentor) to wp/content/*.json
+#                            dump the managed content types (default: every type that has a file in wp/content)
+#                            to wp/content/*.json; name a type (e.g. mentor) to bring it under management
+#   ./deploy.sh export-content --stdout [post_type ...]
+#                            same, but stream a tar of the files to stdout and write nothing on the server
+#                            (used by the pre-commit hook and pull-content.sh)
 #
 # Add --no-pull to skip `git pull` (always skipped when there is no git checkout).
 set -euo pipefail
@@ -15,17 +19,18 @@ cd "$(dirname "$0")"
 REPO_ROOT="$(git rev-parse --show-toplevel 2>/dev/null || (cd ../.. && pwd))"
 HAS_GIT=0; git rev-parse --git-dir >/dev/null 2>&1 && HAS_GIT=1
 
-assume_yes=0; no_pull=0; cmd="deploy"; extra=()
+assume_yes=0; no_pull=0; to_stdout=0; cmd="deploy"; extra=()
 for arg in "$@"; do
   case "$arg" in
     --yes) assume_yes=1 ;;
     --no-pull) no_pull=1 ;;
+    --stdout) to_stdout=1 ;;
     deploy|plan|export|export-content) cmd="$arg" ;;
     *) extra+=("$arg") ;;
   esac
 done
 if [ "$cmd" != "export-content" ] && [ "${#extra[@]}" -gt 0 ]; then
-  echo "Usage: $0 [deploy|plan|export|export-content [post_type ...]] [--yes] [--no-pull]" >&2
+  echo "Usage: $0 [deploy|plan|export|export-content [--stdout] [post_type ...]] [--yes] [--no-pull]" >&2
   exit 1
 fi
 
@@ -76,6 +81,13 @@ case "$cmd" in
   export-content)
     tmp="/tmp/ch-content"
     "${WP[@]}" rm -rf "$tmp"
+    if [ "$to_stdout" -eq 1 ]; then
+      # Only the tar goes to stdout; everything else (WP-CLI's messages) goes to stderr.
+      "${WP[@]}" wp --path=/var/www/html eval-file /usr/local/share/ch/export-content.php "$tmp" ${extra[@]+"${extra[@]}"} >&2
+      "${WP[@]}" tar -C "$tmp" -cf - .
+      "${WP[@]}" rm -rf "$tmp"
+      exit 0
+    fi
     "${WP[@]}" wp --path=/var/www/html eval-file /usr/local/share/ch/export-content.php "$tmp" ${extra[@]+"${extra[@]}"}
     mkdir -p ./wp/content
     docker cp "$CONTAINER:$tmp/." ./wp/content/
