@@ -10,8 +10,13 @@ interface HomeBlogProps {
 }
 
 function postCategory(post: Post, fallback: string): string {
-  const terms = (post as unknown as { _embedded?: { "wp:term"?: { name: string }[][] } })._embedded?.["wp:term"];
-  return stripTags(terms?.[0]?.[0]?.name ?? "") || fallback;
+  const terms = (post as unknown as {
+    _embedded?: { "wp:term"?: { id?: number; name: string; slug?: string }[][] };
+  })._embedded?.["wp:term"];
+  // WordPress's default category (id 1, "Uncategorized" / "Chưa phân loại" whatever the site
+  // language) is not a useful label: use the fallback instead.
+  const category = terms?.[0]?.find((t) => t.id !== 1 && t.slug !== "uncategorized");
+  return stripTags(category?.name ?? "") || fallback;
 }
 
 export function HomeBlog({ copy, posts, locale }: HomeBlogProps) {

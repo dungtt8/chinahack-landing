@@ -31,8 +31,19 @@ export const HOME_IMG = "/chinahack";
 export function splitLines(value: string): string[] {
   return value
     .split(/\r?\n|<br\s*\/?>/i)
-    .map((l) => decodeEntities(l.replace(/<[^>]+>/g, "")).trim())
+    .map((l) => decodeEntities(l.replace(/<[^>]+>/g, "")).replace(/^\s*[-–•*]\s+/, "").trim())
     .filter(Boolean);
+}
+
+/** Names entered in ALL CAPS in WordPress are shown in Title Case ("LI JIAPENG" -> "Li Jiapeng"). */
+export function normalizeName(name: string, locale?: string): string {
+  const trimmed = name.trim();
+  if (!trimmed || trimmed !== trimmed.toLocaleUpperCase(locale) || trimmed === trimmed.toLocaleLowerCase(locale)) {
+    return trimmed;
+  }
+  return trimmed
+    .toLocaleLowerCase(locale)
+    .replace(/(^|\s)(\S)/gu, (_, sp: string, ch: string) => sp + ch.toLocaleUpperCase(locale));
 }
 
 export const pad2 = (n: number) => String(n).padStart(2, "0");

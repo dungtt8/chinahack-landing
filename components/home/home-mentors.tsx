@@ -2,7 +2,7 @@ import Image from "next/image";
 import type { LandingCopy } from "@/lib/home/landing-copy";
 import type { MentorItem } from "@/lib/home/types";
 import { extractLocalized } from "@/lib/home/localized";
-import { HOME_IMG, splitLines } from "./utils";
+import { HOME_IMG, normalizeName, splitLines } from "./utils";
 
 interface MentorView {
   avatar?: string; // remote image from WordPress
@@ -31,7 +31,7 @@ function toViews(mentors: MentorItem[], locale: string): MentorView[] {
       avatar: m.avatar || undefined,
       w: 208,
       h: 270,
-      name: extractLocalized(m.name, locale),
+      name: normalizeName(extractLocalized(m.name, locale), locale),
       role: extractLocalized(m.role, locale),
       creds: extractLocalized(m.headline, locale),
       motto: extractLocalized(m.quote, locale),
