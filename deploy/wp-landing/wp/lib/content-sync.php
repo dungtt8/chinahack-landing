@@ -32,6 +32,31 @@ if (!defined('ABSPATH')) {
 
 const CH_STATUSES = ['publish', 'draft', 'pending', 'private', 'future', 'trash'];
 
+// Part of every item's hash. Bump it when the way items are written changes, so the next sync
+// rewrites everything once (1 = original, 2 = JSON for textarea fields is looked up by field group).
+const CH_SYNC_VERSION = 2;
+
+/**
+ * ACF field name => type for the field groups attached to a post type. Looked up through the field
+ * groups, not through the post, because a new post has no field references yet.
+ */
+function ch_field_types(string $post_type): array
+{
+    static $cache = [];
+    if (isset($cache[$post_type])) {
+        return $cache[$post_type];
+    }
+    $types = [];
+    if (function_exists('acf_get_field_groups') && function_exists('acf_get_fields')) {
+        foreach (acf_get_field_groups(['post_type' => $post_type]) as $group) {
+            foreach ((acf_get_fields($group['key']) ?: []) as $field) {
+                $types[$field['name']] = $field['type'];
+            }
+        }
+    }
+    return $cache[$post_type] = $types;
+}
+
 function ch_find_managed_post(string $type, string $key): ?int
 {
     $ids = get_posts([
@@ -69,7 +94,7 @@ function ch_sync_item(string $type, string $file, array $item, bool $adopt, bool
 {
     $key   = (string) $item['key'];
     $title = (string) $item['title'];
-    $hash  = sha1(wp_json_encode([$type, $item]));
+    $hash  = sha1(wp_json_encode([CH_SYNC_VERSION, $type, $item]));
 
     $id = ch_find_managed_post($type, $key);
     $adopted = false;
@@ -122,13 +147,12 @@ function ch_sync_item(string $type, string $file, array $item, bool $adopt, bool
         WP_CLI::error("{$file}: could not save {$key}: " . $id->get_error_message());
     }
 
+    $field_types = ch_field_types($type);
     foreach (($item['fields'] ?? []) as $name => $value) {
-        // A JSON object/array given for a textarea field is stored as JSON text (landing_section copy).
-        if (is_array($value) && function_exists('acf_maybe_get_field')) {
-            $field = acf_maybe_get_field($name, $id);
-            if (is_array($field) && ($field['type'] ?? '') === 'textarea') {
-                $value = wp_json_encode($value, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
-            }
+        // A JSON object/array given for a textarea field is stored as JSON text (landing_section copy);
+        // handing the array to ACF would store it serialized and wp-admin would show "Array".
+        if (is_array($value) && ($field_types[$name] ?? '') === 'textarea') {
+            $value = wp_json_encode($value, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
         }
         update_field($name, $value, $id);
     }
