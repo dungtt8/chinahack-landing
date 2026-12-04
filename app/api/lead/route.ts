@@ -90,7 +90,7 @@ async function createWordPressLead(
     const wpPayload = {
         title: payload.fullName,
         content: payload.note || "",
-        status: "publish",
+        status: "private", // leads hold personal data: never readable without authentication
         acf: {
             email: payload.email,
             phone: payload.phone,
