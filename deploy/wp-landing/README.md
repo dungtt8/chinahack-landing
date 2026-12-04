@@ -22,7 +22,7 @@ Push lên `main` (có đổi file WordPress): workflow kiểm tra rồi chạy `
 Trên VPS mã nằm ở `/opt/chinahack/app` (không phải bản clone git). `ship.sh` thay các thư mục thuộc repo (`wordpress-theme/`, `deploy/wp-landing/wp`, `wp-hardening`, `php-config`) và giữ nguyên `.env` và `backups/`. Lần đầu, chép file mà chưa deploy (trước khi chạy `clone-data.sh`):
 
 ```bash
-./deploy/wp-landing/ship.sh deploy@<host> --port <port> --no-deploy
+./deploy/wp-landing/ship.sh wp-vps --no-deploy        # tên Host trong ~/.ssh/config, hoặc deploy@<host> --port <port>
 ```
 
 ## Lệnh trên VPS (trong `/opt/chinahack/app/deploy/wp-landing/`)
