@@ -1,16 +1,15 @@
 name: Deploy WordPress
 
-# Validates the WordPress code/content in this repo, then deploys it to the VPS over SSH
-# (deploy/wp-landing/deploy.sh does the build, restart, provisioning and content sync).
+# Validates the WordPress code/content in this repo, then ships it to the VPS over SSH and deploys it
+# (deploy/wp-landing/ship.sh: tar over ssh, no git or GitHub key on the server; deploy.sh on the VPS
+# builds the image, restarts the container, provisions WordPress and syncs the JSON content).
 #
-# Repository secrets:
-#   VPS_HOST          VPS address
-#   VPS_USER          deploy user on the VPS (must be allowed to run docker and git pull)
-#   VPS_SSH_KEY       private key of that user
-#   VPS_KNOWN_HOSTS   output of `ssh-keyscan <VPS_HOST>`, taken from a machine you trust
-#   VPS_REPO_PATH     path of this repository's clone on the VPS
-# Repository variable:
-#   WP_URL            public WordPress URL for the post-deploy check, e.g. https://admin-chinahack.gb.edu.vn
+# Same secrets as the other deploy workflows: SSH_HOST, SSH_PORT, SSH_USER, SSH_PRIVATE_KEY,
+# SSH_KNOWN_HOSTS. Repository variable WP_URL (e.g. https://admin-chinahack.gb.edu.vn) enables the
+# post-deploy REST check.
+#
+# Runs on pushes to main that touch the WordPress files. "Run workflow" deploys the selected branch,
+# which is how a branch is tried on the server before it is merged.
 on:
   push:
     branches: [main]
@@ -32,13 +31,10 @@ concurrency:
 jobs:
   validate:
     name: Validate
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 20
+      - uses: actions/checkout@v7
 
       - name: Content JSON
         run: node deploy/wp-landing/wp/validate-content.mjs
@@ -59,7 +55,7 @@ jobs:
       - name: Shell scripts
         run: |
           set -euo pipefail
-          for f in deploy/wp-landing/*.sh deploy/wp-landing/ch-provision deploy/wp-landing/ch-entrypoint.sh; do
+          for f in deploy/wp-landing/*.sh deploy/wp-landing/ch-provision; do
             bash -n "$f"
             echo "ok $f"
           done
@@ -73,29 +69,38 @@ jobs:
   deploy:
     name: Deploy to VPS
     needs: validate
-    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
     # Add required reviewers to this environment in the repository settings to gate production deploys.
     environment: production
-    timeout-minutes: 20
     steps:
-      - name: Deploy over SSH
+      # ship.sh lists the files with `git ls-files`, so only the paths it sends are needed.
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: |
+            deploy/wp-landing
+            wordpress-theme/theme
+            wordpress-theme/next-revalidate
+
+      - name: Configure SSH
         env:
-          VPS_HOST: ${{ secrets.VPS_HOST }}
-          VPS_USER: ${{ secrets.VPS_USER }}
-          VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
-          VPS_KNOWN_HOSTS: ${{ secrets.VPS_KNOWN_HOSTS }}
-          VPS_REPO_PATH: ${{ secrets.VPS_REPO_PATH }}
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
         run: |
-          set -euo pipefail
-          install -d -m 700 ~/.ssh
-          printf '%s\n' "$VPS_SSH_KEY" > ~/.ssh/id_deploy
-          chmod 600 ~/.ssh/id_deploy
-          printf '%s\n' "$VPS_KNOWN_HOSTS" > ~/.ssh/known_hosts
-          ssh -i ~/.ssh/id_deploy \
-              -o BatchMode=yes \
-              -o StrictHostKeyChecking=yes \
-              "$VPS_USER@$VPS_HOST" \
-              "cd '$VPS_REPO_PATH/deploy/wp-landing' && ./deploy.sh --yes"
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+
+      - name: Ship the code, then deploy
+        env:
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_PORT: ${{ secrets.SSH_PORT }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+        run: |
+          ./deploy/wp-landing/ship.sh "$SSH_USER@$SSH_HOST" \
+            --port "$SSH_PORT" --identity ~/.ssh/deploy_key --sha "$GITHUB_SHA"
 
       - name: Check the REST API is up
         env:

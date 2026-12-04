@@ -1,6 +1,6 @@
 # WordPress (landing) — quản lý bằng code
 
-Repo là nguồn duy nhất: theme, plugin, cấu hình, ACF và nội dung đều nằm trong code. VPS chỉ chạy `deploy.sh`.
+Repo là nguồn duy nhất: theme, plugin, cấu hình, ACF và nội dung đều nằm trong code. CI đẩy mã lên VPS qua SSH (như các repo khác, không cần git hay khóa GitHub trên VPS) và chạy `deploy.sh` ở đó.
 
 ## Cấu trúc
 
@@ -12,13 +12,24 @@ Repo là nguồn duy nhất: theme, plugin, cấu hình, ACF và nội dung đ�
 | `wp/plugins.json`, `wp/options.json` | Plugin (ghim phiên bản) và option cần có. |
 | `wp/content/*.json` | Nội dung: trường, lời chứng thực, các section trang chủ. |
 | `wp/migrations/` | Việc chạy một lần (mỗi file một lần). |
-| `env.example` | Mẫu `.env`. Chép thành `.env` trên VPS, không commit. |
+| `ship.sh` | Đẩy mã qua SSH (chỉ file git theo dõi) rồi chạy `deploy.sh` trên VPS. CI và bạn đều dùng. |
+| `env.example` | Mẫu `.env`. Chép thành `.env` trên VPS (`/opt/chinahack/app/deploy/wp-landing/`), không commit. |
 
-## Lệnh hằng ngày (chạy trong `deploy/wp-landing/` trên VPS)
+## Deploy
+
+Push lên `main` (có đổi file WordPress) hoặc bấm "Run workflow" chọn nhánh: workflow kiểm tra rồi chạy `ship.sh`. Secret dùng chung với các repo khác: `SSH_HOST`, `SSH_PORT`, `SSH_USER`, `SSH_PRIVATE_KEY`, `SSH_KNOWN_HOSTS`; biến `WP_URL` để kiểm tra REST sau deploy.
+
+Trên VPS mã nằm ở `/opt/chinahack/app` (không phải bản clone git). `ship.sh` thay các thư mục thuộc repo (`wordpress-theme/`, `deploy/wp-landing/wp`, `wp-hardening`, `php-config`) và giữ nguyên `.env` và `backups/`. Lần đầu, chép file mà chưa deploy (trước khi chạy `clone-data.sh`):
 
 ```bash
-./deploy.sh              # pull, build, khởi động lại, hiện kế hoạch, hỏi, áp dụng
-./deploy.sh --yes        # như trên, không hỏi (dùng trong CI)
+./deploy/wp-landing/ship.sh deploy@<host> --port <port> --no-deploy
+```
+
+## Lệnh trên VPS (trong `/opt/chinahack/app/deploy/wp-landing/`)
+
+```bash
+./deploy.sh              # (git pull nếu là bản clone), build, khởi động lại, hiện kế hoạch, hỏi, áp dụng
+./deploy.sh --yes        # như trên, không hỏi (CI dùng)
 ./deploy.sh plan         # chỉ xem sẽ thay đổi gì
 ./deploy.sh export       # chụp plugin/option/ACF đang chạy vào repo để commit
 ./deploy.sh export-content [post_type ...]   # xuất bài đang có ra wp/content/*.json
@@ -51,3 +62,4 @@ Quay lại: `./cutover.sh rollback`. Dữ liệu ghi vào instance mới sau khi
 - Khi thử instance mới: để `NEXTJS_URL` trống và giữ `BLOCK_OUTBOUND_HTTP=1`. Bản sao database mang theo URL webhook/deploy hook của production; chế độ này chặn WordPress gọi ra ngoài (trừ wordpress.org), và `ch-provision` xóa URL cũ của next-revalidate. `cutover.sh` tự đặt lại `BLOCK_OUTBOUND_HTTP=0`.
 - Hai instance dùng chung Redis phải có `REDIS_PREFIX` khác nhau.
 - Giữ container cũ vài ngày rồi mới xóa; loại nó khỏi compose cũ để không bị tạo lại.
+- Hai file mount (`security-hardening.php`, `custom-php-landing.ini`) được thay bằng file mới nên container thấy bản cũ cho tới khi tạo lại. `deploy.sh` ghi hash của chúng vào `CONFIG_HASH` (label compose), nên đổi nội dung các file này sẽ tự tạo lại container.

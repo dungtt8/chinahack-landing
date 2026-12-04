@@ -1,17 +1,19 @@
 #!/usr/bin/env bash
-# One-command deploy of the landing WordPress, run on the VPS from a clone of this repo.
+# One-command deploy of the landing WordPress, run on the VPS. The code arrives either through
+# ship.sh / the GitHub Actions workflow (no git on the server, use --no-pull) or from a git clone.
 #
-#   ./deploy.sh              git pull, build image, restart, show the provision plan, ask, apply
+#   ./deploy.sh              (git pull if this is a clone), build image, restart, show the provision plan, ask, apply
 #   ./deploy.sh --yes        same without the confirmation prompt (used by CI)
 #   ./deploy.sh plan         show what provisioning would change on the running container
 #   ./deploy.sh export       capture the live plugins / options / ACF groups into the repo, to commit
 #   ./deploy.sh export-content [post_type ...]
 #                            dump existing posts (default: university success_story mentor) to wp/content/*.json
 #
-# Add --no-pull to skip `git pull` (e.g. when deploying a local checkout).
+# Add --no-pull to skip `git pull` (always skipped when there is no git checkout).
 set -euo pipefail
 cd "$(dirname "$0")"
-REPO_ROOT="$(git rev-parse --show-toplevel)"
+REPO_ROOT="$(git rev-parse --show-toplevel 2>/dev/null || (cd ../.. && pwd))"
+HAS_GIT=0; git rev-parse --git-dir >/dev/null 2>&1 && HAS_GIT=1
 
 assume_yes=0; no_pull=0; cmd="deploy"; extra=()
 for arg in "$@"; do
@@ -29,8 +31,17 @@ fi
 
 [ -f .env ] || { echo "Missing .env - run: cp env.example .env  and fill it in." >&2; exit 1; }
 
+set_env() { # set_env KEY VALUE  (replace the line or append it)
+  if grep -q "^$1=" .env; then
+    sed -i.bak "s#^$1=.*#$1=$2#" .env && rm -f .env.bak
+  else
+    printf '%s=%s\n' "$1" "$2" >> .env
+  fi
+}
+
 # Container name of THIS instance (differs from the old one when running side by side).
-CONTAINER="$(grep -E '^WP_CONTAINER=' .env | tail -n 1 | cut -d= -f2- | tr -d '"')"
+# `|| true`: a missing line must fall back to the default, not stop the script (set -e + pipefail).
+CONTAINER="$(grep -E '^WP_CONTAINER=' .env | tail -n 1 | cut -d= -f2- | tr -d '"' || true)"
 CONTAINER="${CONTAINER:-wp_landing}"
 WP=(docker exec -u www-data "$CONTAINER")
 
@@ -59,7 +70,7 @@ case "$cmd" in
     docker cp "$CONTAINER:$tmp/acf-json/." "$REPO_ROOT/wordpress-theme/theme/acf-json/" 2>/dev/null || true
     echo
     echo "Captured. Review and commit:"
-    git -C "$REPO_ROOT" status --short -- deploy/wp-landing/wp wordpress-theme/theme/acf-json
+    if [ "$HAS_GIT" -eq 1 ]; then git -C "$REPO_ROOT" status --short -- deploy/wp-landing/wp wordpress-theme/theme/acf-json; else echo "(no git here: copy ./wp and wordpress-theme/theme/acf-json into your checkout and commit)"; fi
     ;;
 
   export-content)
@@ -70,14 +81,19 @@ case "$cmd" in
     docker cp "$CONTAINER:$tmp/." ./wp/content/
     echo
     echo "Exported. Review and commit (validate with: node wp/validate-content.mjs):"
-    git -C "$REPO_ROOT" status --short -- deploy/wp-landing/wp/content
+    if [ "$HAS_GIT" -eq 1 ]; then git -C "$REPO_ROOT" status --short -- deploy/wp-landing/wp/content; else echo "(no git here: copy ./wp/content into your checkout and commit)"; fi
     ;;
 
   deploy)
-    if [ "$no_pull" -eq 0 ]; then
+    if [ "$no_pull" -eq 0 ] && [ "$HAS_GIT" -eq 1 ]; then
       echo "==> git pull"
       git -C "$REPO_ROOT" pull --ff-only
     fi
+    [ ! -f .deployed-sha ] || echo "==> Deploying commit $(cut -c1-12 .deployed-sha)"
+    # The two files bind-mounted into the container are replaced (new inode) on every update, and a
+    # running container would keep seeing the old ones. Their hash is a compose label, so a change
+    # recreates the container.
+    set_env CONFIG_HASH "$(cat wp-hardening/*.php php-config/*.ini 2>/dev/null | sha256sum | cut -c1-16)"
     docker compose config -q
     echo "==> Building image"
     docker compose build
