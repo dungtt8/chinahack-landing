@@ -954,7 +954,7 @@ function mapWPUniversity(record: WPUniversityRecord): UniversityLogo | null {
  */
 export async function getSuccessStories(): Promise<SuccessStory[]> {
   const data = await wordpressFetchGraceful<WPSuccessStoryRecord[]>(
-    "/wp-json/wp/v2/success_story",
+    "/wp-json/wp/v2/success-stories",
     [],
     { per_page: 20, _embed: true },
     ["wordpress", "success_stories"]

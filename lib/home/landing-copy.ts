@@ -176,7 +176,7 @@ const vi = {
     galleryAlts: ["Câu chuyện mentee Thanh Nhàn – học bổng CSC", "Câu chuyện mentee Quỳnh Phương", "Câu chuyện mentee Mỹ Linh", "Câu chuyện mentee Thu Trang"],
     galleryAltDefault: "Câu chuyện thành công của mentee ChinaHack",
     lightbox: { label: "Xem ảnh", close: "Đóng", prev: "Ảnh trước", next: "Ảnh sau" },
-    // Used only when WordPress has no success_story records.
+    // Used only when WordPress has no success story records.
     testimonials: [
       { name: "Hải Đăng", result: "ĐH Công nghệ Bắc Kinh · HB Lanshan – ĐH Công nghệ Nam Kinh", quote: "Nhờ ChinaHack, mình đã có cơ hội bước ra thế giới và theo đuổi con đường mà trước đây chưa từng nghĩ tới." },
       { name: "Quỳnh Phương", result: "HB toàn phần ĐH CN Thành Đô · HB tỉnh Chiết Giang · HB TP Bắc Kinh", quote: "Điều mình trân trọng nhất không chỉ là sự chuyên nghiệp, tận tâm mà còn là cảm giác an tâm và luôn được tiếp thêm động lực." },
