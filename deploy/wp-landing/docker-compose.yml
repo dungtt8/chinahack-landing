@@ -73,8 +73,6 @@ services:
       - "traefik.http.routers.${TRAEFIK_NAME:-landing}.tls.options=modern@file"
       - "traefik.http.services.${TRAEFIK_NAME:-landing}.loadbalancer.server.port=80"
       - "traefik.http.routers.${TRAEFIK_NAME:-landing}.middlewares=secure-headers@file,login-ratelimit@file"
-      # TODO: the old file continues below line 221 (screenshot cut off). Copy any remaining
-      # labels here, e.g. an http->https redirect router, before running ./migrate.sh switch.
 
 networks:
   web:
