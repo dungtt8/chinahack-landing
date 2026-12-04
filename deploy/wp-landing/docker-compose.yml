@@ -46,6 +46,13 @@ services:
         define('WP_MEMORY_LIMIT', '256M');
         /* CORS origin of the Next.js frontend (was a placeholder in the old file). */
         define('WP_HEADLESS_FRONTEND_ORIGIN', '${FRONTEND_ORIGIN:-https://chinahack.gb.edu.vn}');
+        /* Test copies only (BLOCK_OUTBOUND_HTTP=1): stop WordPress from calling out to anything but
+           wordpress.org. A cloned database still holds the production webhook/deploy-hook URLs
+           (next-revalidate, wp-jamstack-deployments); this keeps the copy from triggering them. */
+        if ('${BLOCK_OUTBOUND_HTTP:-0}' === '1') {
+          define('WP_HTTP_BLOCK_EXTERNAL', true);
+          define('WP_ACCESSIBLE_HOSTS', 'api.wordpress.org,*.wordpress.org,downloads.wordpress.org');
+        }
         /* --- Security hardening --- */
         define('DISALLOW_FILE_EDIT', true);
         define('FORCE_SSL_ADMIN', true);

@@ -48,6 +48,6 @@ Quay lại: `./cutover.sh rollback`. Dữ liệu ghi vào instance mới sau khi
 ## Lưu ý
 
 - `clone-data.sh --overwrite` xóa mọi thay đổi chỉ có ở instance mới. Trong lúc thử, sửa nội dung bằng JSON.
-- Khi thử instance mới, để `NEXTJS_URL` trống, nếu không mỗi lần lưu sẽ làm mới cache production.
+- Khi thử instance mới: để `NEXTJS_URL` trống và giữ `BLOCK_OUTBOUND_HTTP=1`. Bản sao database mang theo URL webhook/deploy hook của production; chế độ này chặn WordPress gọi ra ngoài (trừ wordpress.org), và `ch-provision` xóa URL cũ của next-revalidate. `cutover.sh` tự đặt lại `BLOCK_OUTBOUND_HTTP=0`.
 - Hai instance dùng chung Redis phải có `REDIS_PREFIX` khác nhau.
 - Giữ container cũ vài ngày rồi mới xóa; loại nó khỏi compose cũ để không bị tạo lại.

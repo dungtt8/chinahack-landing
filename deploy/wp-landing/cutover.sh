@@ -7,7 +7,7 @@
 # What happens in `switch`:
 #   1. ./clone-data.sh --final   fresh copy of the old DB + files (URLs stay on the old domain)
 #   2. stop the OLD container     the old domain is released (its data stays untouched for rollback)
-#   3. LANDING_DOMAIN := old domain in .env (backup: .env.pre-cutover) and `docker compose up -d`
+#   3. LANDING_DOMAIN := old domain and BLOCK_OUTBOUND_HTTP := 0 in .env (backup: .env.pre-cutover), then `docker compose up -d`
 #   4. checks: health, siteurl, public REST answer; any failure triggers an automatic rollback
 #   5. ./deploy.sh --no-pull --yes   provision + JSON content on top of the fresh data
 #
@@ -89,11 +89,16 @@ switch() {
   echo "==> 3/5 Serving $OLD_DOMAIN from $NEW"
   # From here on the old container is down: any failure must put it back.
   if ! cp .env .env.pre-cutover; then echo "Could not back up .env." >&2; rollback; exit 1; fi
-  if grep -q '^LANDING_DOMAIN=' .env; then
-    sed -i.bak "s#^LANDING_DOMAIN=.*#LANDING_DOMAIN=${OLD_DOMAIN}#" .env && rm -f .env.bak
-  else
-    printf 'LANDING_DOMAIN=%s\n' "$OLD_DOMAIN" >> .env
-  fi || { echo "Could not update LANDING_DOMAIN in .env." >&2; rollback; exit 1; }
+  set_env() { # set_env KEY VALUE  (replace the line or append it)
+    if grep -q "^$1=" .env; then
+      sed -i.bak "s#^$1=.*#$1=$2#" .env && rm -f .env.bak
+    else
+      printf '%s=%s\n' "$1" "$2" >> .env
+    fi
+  }
+  # The live site must be able to call out again (webhooks, deploy hooks, updates).
+  { set_env LANDING_DOMAIN "$OLD_DOMAIN" && set_env BLOCK_OUTBOUND_HTTP 0; } \
+    || { echo "Could not update .env." >&2; rollback; exit 1; }
   if ! docker compose up -d; then
     echo "docker compose up failed." >&2
     rollback

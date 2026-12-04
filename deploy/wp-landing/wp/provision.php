@@ -159,7 +159,17 @@ WP_CLI::log('next-revalidate:');
 $nextjs_url = getenv('NEXTJS_URL') ?: '';
 $secret     = getenv('WORDPRESS_WEBHOOK_SECRET') ?: '';
 if ($nextjs_url === '' || $secret === '') {
-    WP_CLI::log('  skip   NEXTJS_URL / WORDPRESS_WEBHOOK_SECRET not set in the container environment');
+    // An empty environment value means "no webhook". This also covers settings that were cloned from
+    // production along with the database: they would otherwise keep revalidating the live site.
+    $current = get_option('next_revalidate_settings');
+    if (is_array($current) && !empty($current['nextjs_url'])) {
+        $act('clear next_revalidate_settings.nextjs_url (NEXTJS_URL is empty in this environment)', function () use ($current) {
+            $current['nextjs_url'] = '';
+            update_option('next_revalidate_settings', $current);
+        });
+    } else {
+        WP_CLI::log('  ok     no webhook target (NEXTJS_URL / WORDPRESS_WEBHOOK_SECRET not set)');
+    }
 } else {
     $desired = ['nextjs_url' => $nextjs_url, 'webhook_secret' => $secret, 'cooldown' => 2];
     if (get_option('next_revalidate_settings') == $desired) {
