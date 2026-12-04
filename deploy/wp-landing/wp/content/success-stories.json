@@ -1,0 +1,52 @@
+{
+  "post_type": "success_story",
+  "adopt": true,
+  "prune": false,
+  "items": [
+    {
+      "key": "hai-dang",
+      "title": "Hải Đăng",
+      "status": "publish",
+      "order": 1,
+      "fields": {
+        "student_name": "Hải Đăng",
+        "quote_vi": "Nhờ ChinaHack, mình đã có cơ hội bước ra thế giới và theo đuổi con đường mà trước đây chưa từng nghĩ tới.",
+        "quote_en": "Thanks to ChinaHack, I got the chance to step out into the world and follow a path I had never imagined.",
+        "quote_zh": "多亏了 ChinaHack，我有机会走向世界，走上一条以前从未想过的道路。",
+        "outcome_vi": "ĐH Công nghệ Bắc Kinh · HB Lanshan – ĐH Công nghệ Nam Kinh",
+        "outcome_en": "Beijing University of Technology · Lanshan Scholarship – Nanjing Tech University",
+        "outcome_zh": "北京工业大学 · 蓝山奖学金——南京工业大学"
+      }
+    },
+    {
+      "key": "quynh-phuong",
+      "title": "Quỳnh Phương",
+      "status": "publish",
+      "order": 2,
+      "fields": {
+        "student_name": "Quỳnh Phương",
+        "quote_vi": "Điều mình trân trọng nhất không chỉ là sự chuyên nghiệp, tận tâm mà còn là cảm giác an tâm và luôn được tiếp thêm động lực.",
+        "quote_en": "What I value most is not only the professionalism and dedication, but the sense of reassurance and constant motivation.",
+        "quote_zh": "我最珍惜的不仅是专业与用心，更是那份安心感，以及始终被给予的动力。",
+        "outcome_vi": "HB toàn phần ĐH CN Thành Đô · HB tỉnh Chiết Giang · HB TP Bắc Kinh",
+        "outcome_en": "Full scholarship Chengdu University of Technology · Zhejiang Provincial · Beijing Municipal",
+        "outcome_zh": "成都理工大学全额奖学金 · 浙江省奖学金 · 北京市奖学金"
+      }
+    },
+    {
+      "key": "minh-nguyet",
+      "title": "Minh Nguyệt",
+      "status": "publish",
+      "order": 3,
+      "fields": {
+        "student_name": "Minh Nguyệt",
+        "quote_vi": "Dù đến với ChinaHack khá muộn, mình lại nhận được kết quả sớm hơn mong đợi.",
+        "quote_en": "Even though I came to ChinaHack quite late, I got results earlier than expected.",
+        "quote_zh": "虽然我来到 ChinaHack 比较晚，但得到的结果比预期更早。",
+        "outcome_vi": "CSC – ĐH TC-KT Thượng Hải (MIB) · Đề cử CSC – ĐH Trùng Khánh (MBA)",
+        "outcome_en": "CSC – Shanghai University of Finance and Economics (MIB) · CSC nominee – Chongqing University (MBA)",
+        "outcome_zh": "CSC——上海财经大学（MIB）· CSC 推荐——重庆大学（MBA）"
+      }
+    }
+  ]
+}

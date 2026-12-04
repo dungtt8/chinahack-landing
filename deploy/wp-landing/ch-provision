@@ -1,0 +1,6 @@
+#!/bin/bash
+# Usage (inside the container, as www-data):  ch-provision [plan|apply]
+#   plan  (default) shows what would change, writes nothing
+#   apply makes WordPress match the code in the repo
+set -euo pipefail
+exec wp --path=/var/www/html eval-file /usr/local/share/ch/provision.php "${1:-plan}"

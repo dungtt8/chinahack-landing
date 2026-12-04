@@ -1,0 +1,116 @@
+name: Deploy WordPress
+
+# Validates the WordPress code/content in this repo, then deploys it to the VPS over SSH
+# (deploy/wp-landing/deploy.sh does the build, restart, provisioning and content sync).
+#
+# Repository secrets:
+#   VPS_HOST          VPS address
+#   VPS_USER          deploy user on the VPS (must be allowed to run docker and git pull)
+#   VPS_SSH_KEY       private key of that user
+#   VPS_KNOWN_HOSTS   output of `ssh-keyscan <VPS_HOST>`, taken from a machine you trust
+#   VPS_REPO_PATH     path of this repository's clone on the VPS
+# Repository variable:
+#   WP_URL            public WordPress URL for the post-deploy check, e.g. https://admin-chinahack.gb.edu.vn
+on:
+  push:
+    branches: [main]
+    paths:
+      - "deploy/wp-landing/**"
+      - "wordpress-theme/theme/**"
+      - "wordpress-theme/next-revalidate/**"
+      - ".github/workflows/deploy-wordpress.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Never run two deploys at once, and never cancel one that is in progress.
+concurrency:
+  group: deploy-wordpress
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    name: Validate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Content JSON
+        run: node deploy/wp-landing/wp/validate-content.mjs
+
+      - name: Manifest and ACF JSON
+        run: |
+          set -euo pipefail
+          for f in deploy/wp-landing/wp/plugins.json deploy/wp-landing/wp/options.json; do
+            node -e "JSON.parse(require('fs').readFileSync(process.argv[1],'utf8'))" "$f"
+            echo "ok $f"
+          done
+          shopt -s nullglob
+          for f in wordpress-theme/theme/acf-json/*.json; do
+            node -e "JSON.parse(require('fs').readFileSync(process.argv[1],'utf8'))" "$f"
+            echo "ok $f"
+          done
+
+      - name: Shell scripts
+        run: |
+          set -euo pipefail
+          for f in deploy/wp-landing/*.sh deploy/wp-landing/ch-provision deploy/wp-landing/ch-entrypoint.sh; do
+            bash -n "$f"
+            echo "ok $f"
+          done
+
+      - name: PHP syntax
+        run: |
+          set -euo pipefail
+          find deploy/wp-landing/wp wordpress-theme/theme wordpress-theme/next-revalidate -name '*.php' -print0 \
+            | xargs -0 -n1 php -l
+
+  deploy:
+    name: Deploy to VPS
+    needs: validate
+    runs-on: ubuntu-latest
+    # Add required reviewers to this environment in the repository settings to gate production deploys.
+    environment: production
+    timeout-minutes: 20
+    steps:
+      - name: Deploy over SSH
+        env:
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          VPS_USER: ${{ secrets.VPS_USER }}
+          VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+          VPS_KNOWN_HOSTS: ${{ secrets.VPS_KNOWN_HOSTS }}
+          VPS_REPO_PATH: ${{ secrets.VPS_REPO_PATH }}
+        run: |
+          set -euo pipefail
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$VPS_SSH_KEY" > ~/.ssh/id_deploy
+          chmod 600 ~/.ssh/id_deploy
+          printf '%s\n' "$VPS_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          ssh -i ~/.ssh/id_deploy \
+              -o BatchMode=yes \
+              -o StrictHostKeyChecking=yes \
+              "$VPS_USER@$VPS_HOST" \
+              "cd '$VPS_REPO_PATH/deploy/wp-landing' && ./deploy.sh --yes"
+
+      - name: Check the REST API is up
+        env:
+          WP_URL: ${{ vars.WP_URL }}
+        run: |
+          set -euo pipefail
+          if [ -z "$WP_URL" ]; then
+            echo "WP_URL variable not set, skipping the REST check."
+            exit 0
+          fi
+          for attempt in 1 2 3 4 5; do
+            code="$(curl -s -o /dev/null -w '%{http_code}' "$WP_URL/wp-json/wp/v2/university?per_page=1" || true)"
+            echo "attempt $attempt: HTTP $code"
+            [ "$code" = "200" ] && exit 0
+            sleep 10
+          done
+          echo "REST API did not return 200 after the deploy." >&2
+          exit 1

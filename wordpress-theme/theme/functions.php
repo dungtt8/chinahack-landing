@@ -74,6 +74,18 @@ add_action('init', function () {
         'menu_icon'      => 'dashicons-admin-generic',
     ]);
 
+    // Homepage sections: one post per section, the slug is the section key (hero, about, faq, ...).
+    // Their copy is stored as JSON in ACF fields (see acf-landing-fields.php) and merged by Next.js.
+    register_post_type('landing_section', [
+        'label'        => 'Landing Sections',
+        'public'       => false,
+        'show_ui'      => true,
+        'show_in_menu' => true,
+        'show_in_rest' => true,  // CRITICAL: Enable REST API
+        'supports'     => ['title'],
+        'menu_icon'    => 'dashicons-layout',
+    ]);
+
     // Register other custom post types
     foreach (['success_story', 'university', 'mentor', 'why_choose_item'] as $cpt) {
         register_post_type($cpt, [
@@ -84,6 +96,11 @@ add_action('init', function () {
             'supports'     => ['title', 'editor', 'thumbnail'],
         ]);
     }
+});
+
+// ACF field groups for the homepage content types (success_story, university)
+add_action('acf/init', function () {
+    require_once __DIR__ . '/acf-landing-fields.php';
 });
 
 // Expose ACF fields to REST API

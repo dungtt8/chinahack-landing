@@ -1,0 +1,5 @@
+{
+  "plugins": [
+    { "slug": "next-revalidate", "local": true, "active": true }
+  ]
+}
