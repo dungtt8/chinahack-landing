@@ -48,3 +48,26 @@ add_filter('login_errors', function () {
 
 // 5. Ẩn REST API discovery cho user chưa đăng nhập không cần route nhạy cảm
 //    (giữ lại route cần cho WooCommerce/WPGraphQL, chỉ chặn ở bước 2)
+
+// 6. Dữ liệu lead (email, số điện thoại, GPA, IP) không được đọc công khai.
+//    Loại bài "lead" (đăng ký bằng ACF) vốn public, và REST /wp/v2/leads cho đọc không cần đăng nhập.
+//    Vẫn cho GHI (form Next.js POST kèm thông tin đăng nhập), nhưng chỉ người có quyền sửa bài mới ĐỌC.
+add_filter('register_post_type_args', function ($args, $post_type) {
+    if (in_array($post_type, array('lead', 'leads'), true)) {
+        $args['public']              = false;
+        $args['publicly_queryable']  = false;
+        $args['exclude_from_search'] = true;
+        $args['has_archive']         = false;
+        $args['show_ui']             = true; // vẫn xem được trong wp-admin
+        $args['show_in_menu']        = true;
+    }
+    return $args;
+}, 10, 2);
+add_filter('rest_pre_dispatch', function ($result, $server, $request) {
+    if (preg_match('#^/wp/v2/leads(/|$)#', $request->get_route())
+        && in_array($request->get_method(), array('GET', 'HEAD'), true)
+        && !current_user_can('edit_posts')) {
+        return new WP_Error('rest_forbidden', 'Không có quyền.', array('status' => rest_authorization_required_code()));
+    }
+    return $result;
+}, 10, 3);
