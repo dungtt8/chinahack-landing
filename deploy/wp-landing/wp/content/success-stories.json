@@ -1,5 +1,8 @@
 {
-  "post_type": "success_story",
+  "post_type": "success-story",
+  "legacy_post_types": [
+    "success_story"
+  ],
   "adopt": true,
   "prune": false,
   "items": [

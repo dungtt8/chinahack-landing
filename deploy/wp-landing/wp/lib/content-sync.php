@@ -6,6 +6,8 @@
  *   {
  *     "post_type": "university",
  *     "adopt": true,    // take over an existing post with the same title that is not managed yet (default true)
+ *     "legacy_post_types": ["old_slug"],  // posts of these types (managed ones, or unmanaged ones with the same
+ *                                         // title) are found too and CONVERTED to post_type on the next sync
  *     "prune": false,   // trash managed posts whose key was removed from the file (default false: only warn)
  *     "items": [
  *       { "key": "tsinghua-university",   // stable id, never change it
@@ -57,10 +59,11 @@ function ch_field_types(string $post_type): array
     return $cache[$post_type] = $types;
 }
 
-function ch_find_managed_post(string $type, string $key): ?int
+/** @param string[] $types the current post type first, then any legacy ones */
+function ch_find_managed_post(array $types, string $key): ?int
 {
     $ids = get_posts([
-        'post_type'     => $type,
+        'post_type'     => $types,
         'post_status'   => CH_STATUSES,
         'numberposts'   => 1,
         'fields'        => 'ids',
@@ -71,10 +74,11 @@ function ch_find_managed_post(string $type, string $key): ?int
     return $ids ? (int) $ids[0] : null;
 }
 
-function ch_find_adoptable_post(string $type, string $title): ?int
+/** @param string[] $types the current post type first, then any legacy ones */
+function ch_find_adoptable_post(array $types, string $title): ?int
 {
     $ids = get_posts([
-        'post_type'     => $type,
+        'post_type'     => $types,
         'post_status'   => CH_STATUSES,
         'numberposts'   => 5,
         'fields'        => 'ids',
@@ -90,27 +94,30 @@ function ch_find_adoptable_post(string $type, string $title): ?int
 }
 
 /** @return int number of changes (0 or 1) */
-function ch_sync_item(string $type, string $file, array $item, bool $adopt, bool $apply): int
+function ch_sync_item(string $type, string $file, array $item, bool $adopt, bool $apply, array $legacy = []): int
 {
     $key   = (string) $item['key'];
     $title = (string) $item['title'];
     $hash  = sha1(wp_json_encode([CH_SYNC_VERSION, $type, $item]));
 
-    $id = ch_find_managed_post($type, $key);
+    $types = array_merge([$type], $legacy);
+    $id = ch_find_managed_post($types, $key);
     $adopted = false;
     if ($id === null && $adopt) {
-        $id = ch_find_adoptable_post($type, $title);
+        $id = ch_find_adoptable_post($types, $title);
         $adopted = $id !== null;
     }
 
-    if ($id !== null && !$adopted
+    $converting = $id !== null && get_post_type($id) !== $type; // found under a legacy post type
+
+    if ($id !== null && !$adopted && !$converting
         && get_post_meta($id, '_ch_hash', true) === $hash
         && get_post_status($id) !== 'trash') {
         WP_CLI::log("    ok     {$key}");
         return 0;
     }
 
-    $verb = $id === null ? 'create' : ($adopted ? 'adopt+update' : 'update');
+    $verb = $id === null ? 'create' : ($adopted ? 'adopt+update' : ($converting ? 'convert+update' : 'update'));
     WP_CLI::log(($apply ? '    apply  ' : '    plan   ') . "{$verb} [{$type}] {$key}");
     if (!$apply) {
         return 1;
@@ -196,8 +203,12 @@ function ch_sync_content(string $dir, bool $apply): int
         }
 
         WP_CLI::log("  {$file} ({$type}, " . count($spec['items']) . ' item(s))');
-        $adopt = $spec['adopt'] ?? true;
-        $seen  = [];
+        $adopt  = $spec['adopt'] ?? true;
+        $legacy = $spec['legacy_post_types'] ?? [];
+        if (!is_array($legacy) || array_filter($legacy, fn($t) => !is_string($t) || $t === '' || $t === $type)) {
+            WP_CLI::error("{$file}: \"legacy_post_types\" must be a list of other post type slugs.");
+        }
+        $seen   = [];
 
         foreach ($spec['items'] as $i => $item) {
             $key = (string) ($item['key'] ?? '');
@@ -208,7 +219,7 @@ function ch_sync_content(string $dir, bool $apply): int
                 WP_CLI::error("{$file}: duplicate key '{$key}'.");
             }
             $seen[$key] = true;
-            $changes += ch_sync_item($type, $file, $item, (bool) $adopt, $apply);
+            $changes += ch_sync_item($type, $file, $item, (bool) $adopt, $apply, $legacy);
         }
 
         // Managed posts whose key disappeared from this file.

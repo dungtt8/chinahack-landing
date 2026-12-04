@@ -58,31 +58,9 @@ add_action('template_redirect', function () {
     }
 });
 
-// Register custom post types
+// Homepage sections: one post per section, the slug is the section key (hero, about, faq, ...).
+// Their copy is stored as JSON in ACF fields (see acf-landing-fields.php) and merged by Next.js.
 add_action('init', function () {
-    // Register Leads post type
-    register_post_type('leads', [
-        'label'          => 'Leads',
-        'public'         => false,
-        'show_in_menu'   => true,
-        'show_in_rest'   => true,  // CRITICAL: Enable REST API
-        'supports'       => ['title', 'editor'],
-    ]);
-
-    // Register Site Settings post type (for multilingual homepage content)
-    register_post_type('site_settings', [
-        'label'          => 'Site Settings',
-        'public'         => false,
-        'show_in_menu'   => true,
-        'show_in_rest'   => true,  // CRITICAL: Enable REST API
-        'supports'       => ['title', 'thumbnail'],
-        'has_archive'    => false,
-        'capability_type' => 'post',
-        'menu_icon'      => 'dashicons-admin-generic',
-    ]);
-
-    // Homepage sections: one post per section, the slug is the section key (hero, about, faq, ...).
-    // Their copy is stored as JSON in ACF fields (see acf-landing-fields.php) and merged by Next.js.
     register_post_type('landing_section', [
         'label'        => 'Landing Sections',
         'public'       => false,
@@ -92,20 +70,39 @@ add_action('init', function () {
         'supports'     => ['title'],
         'menu_icon'    => 'dashicons-layout',
     ]);
-
-    // Register other custom post types
-    foreach (['success_story', 'university', 'mentor', 'why_choose_item'] as $cpt) {
-        register_post_type($cpt, [
-            'label'        => ucfirst(str_replace('_', ' ', $cpt)),
-            'public'       => false,
-            'show_in_menu' => true,
-            'show_in_rest' => true,  // CRITICAL: Enable REST API
-            'supports'     => ['title', 'editor', 'thumbnail'],
-        ]);
-    }
 });
 
-// ACF field groups for the homepage content types (success_story, university)
+// The content types of the live site (mentor, university, success-story, why-choose-item, lead,
+// site-setting) are ACF post types stored in the database, with these slugs and REST bases. Register
+// them here only when they do not exist (a fresh WordPress), at a late priority, so nothing is
+// registered twice and the database definitions are never overridden.
+add_action('init', function () {
+    $fallback = [
+        // slug             => [label,               rest_base,         supports]
+        'mentor'          => ['Mentors',           'mentor',          ['title', 'editor', 'thumbnail']],
+        'university'      => ['Universities',      'university',      ['title', 'thumbnail']],
+        'success-story'   => ['Success Stories',   'success-stories', ['title', 'editor', 'thumbnail']],
+        'why-choose-item' => ['Why Choose Items',  'why-choose-item', ['title', 'editor', 'thumbnail']],
+        'lead'            => ['Leads',             'leads',           ['title', 'editor']],
+        'site-setting'    => ['Site Settings',     'site_settings',   ['title', 'thumbnail']],
+    ];
+    foreach ($fallback as $slug => [$label, $rest_base, $supports]) {
+        if (post_type_exists($slug)) {
+            continue;
+        }
+        register_post_type($slug, [
+            'label'        => $label,
+            'public'       => false,
+            'show_ui'      => true,
+            'show_in_menu' => true,
+            'show_in_rest' => true,  // CRITICAL: Enable REST API
+            'rest_base'    => $rest_base,
+            'supports'     => $supports,
+        ]);
+    }
+}, 20);
+
+// ACF field groups added by the theme (landing_section, extra university names)
 add_action('acf/init', function () {
     require_once __DIR__ . '/acf-landing-fields.php';
 });

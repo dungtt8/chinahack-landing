@@ -7,7 +7,7 @@
 #   ./deploy.sh plan         show what provisioning would change on the running container
 #   ./deploy.sh export       capture the live plugins / options / ACF groups into the repo, to commit
 #   ./deploy.sh export-content [post_type ...]
-#                            dump existing posts (default: university success_story mentor) to wp/content/*.json
+#                            dump existing posts (default: university success-story mentor) to wp/content/*.json
 #
 # Add --no-pull to skip `git pull` (always skipped when there is no git checkout).
 set -euo pipefail

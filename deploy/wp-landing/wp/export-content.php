@@ -2,7 +2,7 @@
 /**
  * Dumps existing posts to content JSON files, ready to be committed and managed from the repo:
  *
- *   wp eval-file export-content.php <dir> [post_type ...]      (default: university success_story mentor)
+ *   wp eval-file export-content.php <dir> [post_type ...]      (default: university success-story mentor)
  *
  * Normally run through `./deploy.sh export-content [post_type ...]`.
  *
@@ -18,7 +18,7 @@ if (!defined('WP_CLI') || !WP_CLI) {
 
 $args  = array_values($args);
 $dir   = rtrim($args[0] ?? '/tmp/ch-content', '/');
-$types = array_slice($args, 1) ?: ['university', 'success_story', 'mentor'];
+$types = array_slice($args, 1) ?: ['university', 'success-story', 'mentor'];
 
 if (!is_dir($dir) && !mkdir($dir, 0775, true) && !is_dir($dir)) {
     WP_CLI::error("Cannot create {$dir}");
@@ -88,7 +88,7 @@ foreach ($types as $type) {
 
     $out  = ['post_type' => $type, 'adopt' => true, 'prune' => false, 'items' => $items];
     $json = wp_json_encode($out, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . "\n";
-    file_put_contents("{$dir}/" . str_replace('_', '-', $type) . '.json', $json);
+    file_put_contents("{$dir}/" . str_replace('_', '-', $type) . '.json', $json); // e.g. success-story.json
     WP_CLI::log(sprintf('%s: %d item(s)', $type, count($items)));
 }
 
