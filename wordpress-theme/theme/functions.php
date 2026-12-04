@@ -41,6 +41,13 @@ add_action('template_redirect', function () {
         return;
     }
 
+    // On the admin subdomain, send the homepage straight to wp-admin
+    // instead of proxying to the Next.js frontend.
+    if (getenv('WP_ADMIN_ONLY') && ($_SERVER['REQUEST_URI'] === '/' || $_SERVER['REQUEST_URI'] === '')) {
+        wp_redirect(admin_url(), 302);
+        exit;
+    }
+
     // Get Next.js URL from environment
     $nextjs_url = getenv('NEXTJS_URL');
 
