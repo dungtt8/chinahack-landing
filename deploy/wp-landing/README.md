@@ -17,7 +17,7 @@ Repo là nguồn duy nhất: theme, plugin, cấu hình, ACF và nội dung đ�
 
 ## Deploy
 
-Push lên `main` (có đổi file WordPress) hoặc bấm "Run workflow" chọn nhánh: workflow kiểm tra rồi chạy `ship.sh`. Secret dùng chung với các repo khác: `SSH_HOST`, `SSH_PORT`, `SSH_USER`, `SSH_PRIVATE_KEY`, `SSH_KNOWN_HOSTS`; biến `WP_URL` để kiểm tra REST sau deploy.
+Push lên `main` (có đổi file WordPress): workflow kiểm tra rồi chạy `ship.sh`. Lần merge đầu (có file workflow) cũng tự deploy một lần. Nút "Run workflow" chỉ có sau khi file workflow đã nằm trên `main`. Muốn thử một nhánh trên VPS trước khi merge, chạy `ship.sh` từ máy bạn (xem bên dưới). Secret dùng chung với các repo khác: `SSH_HOST`, `SSH_PORT`, `SSH_USER`, `SSH_PRIVATE_KEY`, `SSH_KNOWN_HOSTS`; biến `WP_URL` để kiểm tra REST sau deploy.
 
 Trên VPS mã nằm ở `/opt/chinahack/app` (không phải bản clone git). `ship.sh` thay các thư mục thuộc repo (`wordpress-theme/`, `deploy/wp-landing/wp`, `wp-hardening`, `php-config`) và giữ nguyên `.env` và `backups/`. Lần đầu, chép file mà chưa deploy (trước khi chạy `clone-data.sh`):
 

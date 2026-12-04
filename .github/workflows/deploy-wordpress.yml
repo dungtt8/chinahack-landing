@@ -8,8 +8,9 @@ name: Deploy WordPress
 # SSH_KNOWN_HOSTS. Repository variable WP_URL (e.g. https://admin-chinahack.gb.edu.vn) enables the
 # post-deploy REST check.
 #
-# Runs on pushes to main that touch the WordPress files. "Run workflow" deploys the selected branch,
-# which is how a branch is tried on the server before it is merged.
+# Runs on pushes to main that touch the WordPress files (so merging this file into main deploys once).
+# "Run workflow" (workflow_dispatch) only exists after this file is on the default branch; to try a
+# branch on the server before merging, run deploy/wp-landing/ship.sh from your machine instead.
 on:
   push:
     branches: [main]
