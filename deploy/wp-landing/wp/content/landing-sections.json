@@ -136,7 +136,7 @@
           "ctaSecondary": "Xem kết quả mentee",
           "levelsLabel": "Bậc học",
           "levels": [
-            "Tiếng Trung",
+            "1 Năm Tiếng Trung",
             "Đại học",
             "Thạc sĩ",
             "Tiến sĩ"
@@ -1148,7 +1148,7 @@
             },
             {
               "title": "Học bổng Khổng Tử (CIS)",
-              "text": "1 năm tiếng · 1 học kỳ · Thạc sĩ"
+              "text": "1 năm tiếng · 1 học kỳ · Đại học · Thạc sĩ"
             },
             {
               "title": "Học bổng Tỉnh / Thành phố",
@@ -1215,7 +1215,7 @@
         "copy_vi": {
           "eyebrow": "Sự kiện sắp diễn ra",
           "heading": "NEXT STOP: CHINA 2027",
-          "lead": "Từ hồ sơ Việt Nam đến giảng đường Trung Quốc. Gặp trực tiếp mentor, Government Scholarship Holders và đại diện các trường TOP Trung Quốc — điểm dừng đầu tiên: **Vinh**.",
+          "lead": "Từ hồ sơ Việt Nam đến giảng đường Trung Quốc. Gặp trực tiếp mentor, Government Scholarship Holders và đại diện các trường TOP Trung Quốc — Online + Offline",
           "body": "Hội thảo · chia sẻ học bổng · hỏi đáp với scholarship holders · consultation fair · university zone · nhận stamp trong **Study in China Passport**.",
           "cta": "Đăng ký tham gia",
           "ticketTitle": "8 trạm khám phá hành trình du học",
@@ -1688,7 +1688,7 @@
           "legal": "MST 2902277236 · Đại diện: Bà Bùi Thị Kim Chung – Giám đốc",
           "programsTitle": "Chương trình",
           "programs": [
-            "Tiếng Trung",
+            "1 Năm Tiếng Trung",
             "Đại học",
             "Thạc sĩ",
             "Tiến sĩ"
