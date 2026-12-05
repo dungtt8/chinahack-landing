@@ -10,6 +10,10 @@ const WORDPRESS_BASIC_AUTH = btoa(
     `${process.env.WORDPRESS_BASIC_AUTH_USER}:${process.env.WORDPRESS_BASIC_AUTH_PASSWORD}`
 );
 
+// Leads are also pushed to the portal. The key stays on the server (never NEXT_PUBLIC_*).
+const PORTAL_LEAD_URL = process.env.PORTAL_LEAD_URL || "https://portal.gb.edu.vn/api/v1/leads";
+const LEAD_INGEST_KEY = process.env.LEAD_INGEST_KEY;
+
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const ADMIN_EMAIL = "info@chinahack.xxx";
 
@@ -118,6 +122,43 @@ async function createWordPressLead(
     return response.json() as Promise<{ id: number }>;
 }
 
+/** Portal limits: fullName/level/intake/languageLevel 200, phone 30, email 254, question 2000. */
+const clip = (value: unknown, max: number): string => text(value).slice(0, max);
+
+/**
+ * Push the lead to the portal (POST /api/v1/leads). `level` and `phone` are required there; an invalid
+ * email would be rejected, so it is dropped rather than losing the whole lead.
+ */
+async function sendLeadToPortal(payload: LeadFormPayload): Promise<void> {
+    if (!LEAD_INGEST_KEY) {
+        throw new Error("LEAD_INGEST_KEY is not set, skipping portal");
+    }
+
+    const email = clip(payload.email, 254);
+    const body: Record<string, string> = {
+        fullName: clip(payload.fullName, 200),
+        phone: clip(payload.phone, 30),
+        level: clip(payload.level, 200),
+    };
+    if (email && EMAIL_REGEX.test(email)) body.email = email;
+    const intake = clip(payload.intake, 200);
+    if (intake) body.intake = intake;
+    const languageLevel = clip(payload.languageLevel ?? payload.gpa, 200);
+    if (languageLevel) body.languageLevel = languageLevel;
+    const question = clip(payload.question, 2000);
+    if (question) body.question = question;
+
+    const response = await fetch(PORTAL_LEAD_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "X-Lead-Key": LEAD_INGEST_KEY },
+        body: JSON.stringify(body),
+        signal: AbortSignal.timeout(8000),
+    });
+    if (!response.ok) {
+        throw new Error(`Portal API failed: ${response.status} - ${(await response.text()).slice(0, 300)}`);
+    }
+}
+
 /**
  * Send admin notification email via Resend
  */
@@ -188,6 +229,15 @@ export async function POST(request: Request) {
     } catch (wpError) {
         // Log but continue - graceful degradation
         console.error("[Lead API] ✗ WordPress error:", wpError instanceof Error ? wpError.message : String(wpError));
+    }
+
+    // Attempt to push the lead to the portal
+    try {
+        await sendLeadToPortal(payload as LeadFormPayload);
+        console.log("[Lead API] ✓ Lead sent to portal");
+    } catch (portalError) {
+        // Log but continue - the lead is still in WordPress and the admin email
+        console.error("[Lead API] ✗ Portal error:", portalError instanceof Error ? portalError.message : String(portalError));
     }
 
     // Attempt to send admin email

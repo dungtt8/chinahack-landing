@@ -36,6 +36,10 @@ export function HomeLeadForm({ copy }: { copy: LandingCopy["form"] }) {
           phone: get("phone"),
           email: get("email"),
           gpa: get("lang"),
+          level: get("level"),
+          intake: get("intake"),
+          languageLevel: get("lang"),
+          question: get("note"),
           website: get("website"), // honeypot, rejected server-side when filled
           note,
         }),

@@ -92,6 +92,8 @@ Local copy of craft-ds (v0.3.2) providing layout primitives:
 WORDPRESS_URL="https://example.com"      # Full WordPress URL
 WORDPRESS_HOSTNAME="example.com"          # For Next.js image optimization
 WORDPRESS_WEBHOOK_SECRET="secret-key"     # Webhook validation
+LEAD_INGEST_KEY="..."                     # Sent as X-Lead-Key when /api/lead pushes leads to the portal (server only)
+PORTAL_LEAD_URL="https://portal.gb.edu.vn/api/v1/leads"  # Optional, this is the default
 ```
 
 ## Key Dependencies
