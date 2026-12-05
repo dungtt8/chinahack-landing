@@ -43,6 +43,8 @@ export interface MentorItem {
     focusAreas: LocalizedString;
     achievements: LocalizedString;
     quote: LocalizedString;
+    /** WordPress post date (ISO). The content sync encodes `order` here: lower order = newer date. */
+    date?: string;
 }
 
 export interface StatsItem {
@@ -102,6 +104,12 @@ export interface SuccessStory {
     outcome: LocalizedString;
 }
 
+export interface StoryImage {
+    id: string;
+    image: string;
+    alt: LocalizedString;
+}
+
 export interface BlogTab {
     id: string;
     label: LocalizedString;
@@ -129,6 +137,11 @@ export interface LeadFormPayload {
     phone: string;
     gpa: string;
     note?: string;
+    /** Separate answers, forwarded to the portal (`note` and `gpa` keep feeding WordPress and the email). */
+    level?: string;
+    intake?: string;
+    languageLevel?: string;
+    question?: string;
     /** Honeypot: real users leave it empty. */
     website?: string;
 }

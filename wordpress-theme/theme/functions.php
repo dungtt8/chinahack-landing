@@ -72,7 +72,7 @@ add_action('init', function () {
     ]);
 });
 
-// The content types of the live site (mentor, university, success-story, why-choose-item, lead,
+// The content types of the live site (mentor, university, success-story, story-image, why-choose-item, lead,
 // site-setting) are ACF post types stored in the database, with these slugs and REST bases. Register
 // them here only when they do not exist (a fresh WordPress), at a late priority, so nothing is
 // registered twice and the database definitions are never overridden.
@@ -82,6 +82,7 @@ add_action('init', function () {
         'mentor'          => ['Mentors',           'mentor',          ['title', 'editor', 'thumbnail']],
         'university'      => ['Universities',      'university',      ['title', 'thumbnail']],
         'success-story'   => ['Success Stories',   'success-stories', ['title', 'editor', 'thumbnail']],
+        'story-image'     => ['Story Images',      'story-images',    ['title', 'thumbnail']],
         'why-choose-item' => ['Why Choose Items',  'why-choose-item', ['title', 'editor', 'thumbnail']],
         'lead'            => ['Leads',             'leads',           ['title', 'editor']],
         'site-setting'    => ['Site Settings',     'site_settings',   ['title', 'thumbnail']],

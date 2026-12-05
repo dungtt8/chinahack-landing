@@ -4,6 +4,7 @@
  *   - success-story: nothing to add; acf-json/group_success_stories.json already has student_name, avatar,
  *                    quote_{vi,en,zh} and outcome_{vi,en,zh}
  *   - university    : name_{en,zh} (name and logo come from acf-json/group_universities.json)
+ *   - story-image   : image, alt_{vi,en,zh}  (photos in the "Kết quả học viên" gallery)
  *   - landing_section : copy_all, copy_{vi,en,zh}  (JSON text for the homepage sections)
  *
  * Loaded from functions.php on `acf/init`. `show_in_rest` is required so the values appear
@@ -53,4 +54,20 @@ acf_add_local_field_group([
         $ch_text('field_lsec_copy_zh', 'JSON - Chinese', 'copy_zh', '', 'textarea', ['rows' => 14, 'new_lines' => '']),
     ],
     'location'     => [[['param' => 'post_type', 'operator' => '==', 'value' => 'landing_section']]],
+]);
+
+// Photos in the success-stories gallery. One post per photo; newest first (same convention as the
+// other collections). When no post has an image, the site falls back to the bundled photos.
+acf_add_local_field_group([
+    'key'          => 'group_landing_story_image',
+    'title'        => 'Story Image (results gallery)',
+    'show_in_rest' => 1,
+    'fields'       => [
+        $ch_text('field_lsi_image', 'Photo', 'image', 'Portrait photo (3:4 works best). Required: posts without a photo are ignored.',
+            'image', ['required' => 1, 'return_format' => 'url', 'preview_size' => 'medium', 'library' => 'all']),
+        $ch_text('field_lsi_alt_vi', 'Alt text (Vietnamese)', 'alt_vi', 'Optional. Shown on /vi.'),
+        $ch_text('field_lsi_alt_en', 'Alt text (English)', 'alt_en', 'Optional. Shown on /en.'),
+        $ch_text('field_lsi_alt_zh', 'Alt text (Chinese)', 'alt_zh', 'Optional. Shown on /zh.'),
+    ],
+    'location'     => [[['param' => 'post_type', 'operator' => '==', 'value' => 'story-image']]],
 ]);

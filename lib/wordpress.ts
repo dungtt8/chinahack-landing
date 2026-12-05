@@ -12,7 +12,7 @@ import type {
   FeaturedMedia,
   Lead,
 } from "./wordpress.d";
-import type { MentorItem, SuccessStory, UniversityLogo, SiteSettings, WhyChooseItem } from "@/lib/home/types";
+import type { MentorItem, StoryImage, SuccessStory, UniversityLogo, SiteSettings, WhyChooseItem } from "@/lib/home/types";
 import type { LandingOverrides } from "@/lib/home/landing-copy";
 
 // Single source of truth for WordPress configuration
@@ -57,6 +57,7 @@ const MENTOR_ENDPOINTS = ["/wp-json/wp/v2/mentor", "/wp-json/wp/v2/mentors"];
 
 interface WPMentorRecord {
   id: number | string;
+  date?: string;
   title?: { rendered?: string };
   excerpt?: { rendered?: string };
   content?: { rendered?: string };
@@ -169,6 +170,7 @@ async function mapWPMentor(record: WPMentorRecord): Promise<MentorItem | null> {
     focusAreas: { en: focusAreasEn, vi: focusAreasVi, zh: focusAreasZh },
     achievements: { en: achievementsEn, vi: achievementsVi, zh: achievementsZh },
     quote: { en: quoteEn, vi: quoteVi, zh: quoteZh },
+    date: readString(record.date),
   };
 }
 
@@ -176,12 +178,15 @@ async function getMentorsFromEndpoint(path: string): Promise<MentorItem[]> {
   const data = await wordpressFetchGraceful<WPMentorRecord[]>(
     path,
     [],
-    { per_page: 20, _embed: true },
+    { per_page: 20, _embed: true, orderby: "date", order: "desc" },
     ["wordpress", "mentors"]
   );
 
   const mentors = await Promise.all(data.map((record) => mapWPMentor(record)));
-  return mentors.filter((mentor): mentor is MentorItem => Boolean(mentor));
+  // The content sync stores `order` as the post date (order 1 = newest), so date DESC == order ASC.
+  return mentors
+    .filter((mentor): mentor is MentorItem => Boolean(mentor))
+    .sort((a, b) => (b.date ?? "").localeCompare(a.date ?? ""));
 }
 
 // Core fetch - throws on error (for functions that require data)
@@ -963,6 +968,44 @@ export async function getSuccessStories(): Promise<SuccessStory[]> {
   return data
     .map((record) => mapWPSuccessStory(record))
     .filter((story): story is SuccessStory => Boolean(story));
+}
+
+/**
+ * Photos for the success-stories gallery (post type `story-image`). Posts without a photo are dropped,
+ * so an empty or missing collection makes the component fall back to the bundled photos.
+ */
+interface WPStoryImageRecord {
+  id: number | string;
+  acf?: Record<string, unknown>;
+  _embedded?: {
+    "wp:featuredmedia"?: Array<{ source_url?: string }>;
+  };
+}
+
+export async function getStoryImages(): Promise<StoryImage[]> {
+  const data = await wordpressFetchGraceful<WPStoryImageRecord[]>(
+    "/wp-json/wp/v2/story-images",
+    [],
+    { per_page: 50, _embed: true, orderby: "date", order: "desc" },
+    ["wordpress", "story_images"]
+  );
+
+  const items = await Promise.all(
+    data.map(async (record): Promise<StoryImage | null> => {
+      const acf = record.acf ?? {};
+      const image =
+        readAcfImageUrl(acf.image) ||
+        (typeof acf.image === "number" ? await resolveMediaUrl(acf.image) : "") ||
+        readString(record._embedded?.["wp:featuredmedia"]?.[0]?.source_url);
+      if (!image) return null;
+      return {
+        id: `wp-${record.id}`,
+        image,
+        alt: { en: readString(acf.alt_en), vi: readString(acf.alt_vi), zh: readString(acf.alt_zh) },
+      };
+    })
+  );
+  return items.filter((item): item is StoryImage => Boolean(item));
 }
 
 /**

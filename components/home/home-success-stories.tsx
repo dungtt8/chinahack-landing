@@ -1,7 +1,7 @@
 import Image from "next/image";
 import type { LandingCopy } from "@/lib/home/landing-copy";
 import { GALLERY_FILES } from "@/lib/home/landing-copy";
-import type { SuccessStory } from "@/lib/home/types";
+import type { StoryImage, SuccessStory } from "@/lib/home/types";
 import { extractLocalized } from "@/lib/home/localized";
 import { Rich } from "./rich-text";
 import { HOME_IMG } from "./utils";
@@ -10,10 +10,12 @@ interface HomeSuccessStoriesProps {
   copy: LandingCopy["results"];
   /** Stories from WordPress; the bundled testimonials are used when this is empty. */
   stories: SuccessStory[];
+  /** Gallery photos from WordPress; the bundled photos are used when this is empty. */
+  images: StoryImage[];
   locale: string;
 }
 
-export function HomeSuccessStories({ copy, stories, locale }: HomeSuccessStoriesProps) {
+export function HomeSuccessStories({ copy, stories, images, locale }: HomeSuccessStoriesProps) {
   const fromWp = stories
     .map((s) => ({
       name: s.studentName,
@@ -22,6 +24,20 @@ export function HomeSuccessStories({ copy, stories, locale }: HomeSuccessStories
     }))
     .filter((s) => s.name && s.quote);
   const testimonials = fromWp.length > 0 ? fromWp : copy.testimonials;
+
+  const gallery = images.length > 0
+    ? images.map((img, i) => ({
+        key: img.id,
+        src: img.image,
+        remote: true,
+        alt: extractLocalized(img.alt, locale) || copy.galleryAlts[i] || copy.galleryAltDefault,
+      }))
+    : GALLERY_FILES.map((file, i) => ({
+        key: file,
+        src: `${HOME_IMG}/stories/${file}`,
+        remote: false,
+        alt: copy.galleryAlts[i] ?? copy.galleryAltDefault,
+      }));
 
   return (
     <section className="section" id="ket-qua">
@@ -34,14 +50,9 @@ export function HomeSuccessStories({ copy, stories, locale }: HomeSuccessStories
           <p className="lead"><Rich text={copy.lead} /></p>
         </div>
         <div className="gallery">
-          {GALLERY_FILES.map((file, i) => (
-            <button key={file} data-cat="story" type="button">
-              <Image
-                src={`${HOME_IMG}/stories/${file}`}
-                alt={copy.galleryAlts[i] ?? copy.galleryAltDefault}
-                width={720}
-                height={900}
-              />
+          {gallery.map((g) => (
+            <button key={g.key} data-cat="story" type="button">
+              <Image src={g.src} alt={g.alt} width={720} height={900} unoptimized={g.remote} />
             </button>
           ))}
         </div>

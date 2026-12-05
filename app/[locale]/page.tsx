@@ -17,7 +17,7 @@ import { HomeContact } from '@/components/home/home-contact';
 import { HomeEffects } from '@/components/home/home-effects';
 import { chClass, chStyle } from '@/components/home/home-font';
 import { getLandingCopyFromWp } from '@/lib/home/landing-content';
-import { getMentorProfiles, getRecentPosts, getSuccessStories, getUniversities } from '@/lib/wordpress';
+import { getMentorProfiles, getRecentPosts, getStoryImages, getSuccessStories, getUniversities } from '@/lib/wordpress';
 import { generateContentMetadata } from '@/lib/metadata';
 import { buildOrganizationJsonLd, buildWebsiteJsonLd } from '@/lib/json-ld';
 import { JsonLd } from '@/components/seo/json-ld';
@@ -55,11 +55,12 @@ export default async function HomePage({
   const lang = toLang(locale);
   // Mentors, stories, universities and posts come from WordPress; each section falls back to
   // the bundled copy when WordPress returns nothing.
-  const [copy, mentors, posts, stories, universities] = await Promise.all([
+  const [copy, mentors, posts, stories, storyImages, universities] = await Promise.all([
     getLandingCopyFromWp(lang),
     getMentorProfiles(),
     getRecentPosts(),
     getSuccessStories(),
+    getStoryImages(),
     getUniversities(),
   ]);
 
@@ -78,7 +79,7 @@ export default async function HomePage({
         <HomeLanes copy={copy.lanes} />
         <HomeMentors copy={copy.mentors} mentors={mentors} locale={lang} />
         <HomeServices copy={copy.services} />
-        <HomeSuccessStories copy={copy.results} stories={stories} locale={lang} />
+        <HomeSuccessStories copy={copy.results} stories={stories} images={storyImages} locale={lang} />
         <HomeUniversities copy={copy.universities} universities={universities} locale={lang} />
         <HomeEvent copy={copy.event} />
         {posts.length > 0 && <HomeBlog copy={copy.blog} posts={posts} locale={lang} />}
