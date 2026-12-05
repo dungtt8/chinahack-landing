@@ -81,7 +81,16 @@ services:
       - "traefik.http.routers.${TRAEFIK_NAME:-landing}.tls.certresolver=letsencrypt"
       - "traefik.http.routers.${TRAEFIK_NAME:-landing}.tls.options=modern@file"
       - "traefik.http.services.${TRAEFIK_NAME:-landing}.loadbalancer.server.port=80"
-      - "traefik.http.routers.${TRAEFIK_NAME:-landing}.middlewares=secure-headers@file,login-ratelimit@file"
+      - "traefik.http.routers.${TRAEFIK_NAME:-landing}.middlewares=secure-headers@file"
+      # login-ratelimit is for the login form only. Applied to the whole host it also rate limits
+      # /wp-json, so the Next.js build (many parallel API calls) got 429 Too Many Requests.
+      # The longer rule gives this router priority over the one above for /wp-login.php.
+      - "traefik.http.routers.${TRAEFIK_NAME:-landing}-login.rule=Host(`${LANDING_DOMAIN}`) && Path(`/wp-login.php`)"
+      - "traefik.http.routers.${TRAEFIK_NAME:-landing}-login.entrypoints=websecure"
+      - "traefik.http.routers.${TRAEFIK_NAME:-landing}-login.tls.certresolver=letsencrypt"
+      - "traefik.http.routers.${TRAEFIK_NAME:-landing}-login.tls.options=modern@file"
+      - "traefik.http.routers.${TRAEFIK_NAME:-landing}-login.service=${TRAEFIK_NAME:-landing}"
+      - "traefik.http.routers.${TRAEFIK_NAME:-landing}-login.middlewares=secure-headers@file,login-ratelimit@file"
 
 networks:
   web:

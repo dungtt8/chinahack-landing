@@ -8,6 +8,10 @@ const wordpressUrl = process.env.WORDPRESS_URL;
 
 const nextConfig: NextConfig = {
   output: "standalone",
+  experimental: {
+    // The WordPress host rate limits bursts; pre-rendering fewer pages at once keeps the build under it.
+    staticGenerationMaxConcurrency: 2,
+  },
   images: {
     remotePatterns: wordpressHostname
       ? [

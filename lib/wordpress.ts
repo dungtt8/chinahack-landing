@@ -189,6 +189,28 @@ async function getMentorsFromEndpoint(path: string): Promise<MentorItem[]> {
     .sort((a, b) => (b.date ?? "").localeCompare(a.date ?? ""));
 }
 
+/**
+ * fetch() that retries when the server is rate limiting or briefly unavailable (429, 502, 503, 504).
+ * The WordPress host sits behind a rate limiter, and a build pre-renders many pages at once, so a burst
+ * of requests would otherwise fail the whole build. Honours Retry-After, otherwise backs off 0.5s, 1s, 2s...
+ */
+const RETRY_STATUSES = new Set([429, 502, 503, 504]);
+const MAX_RETRIES = 5;
+
+async function fetchWithRetry(url: string, init: RequestInit): Promise<Response> {
+  for (let attempt = 0; ; attempt++) {
+    const response = await fetch(url, init);
+    if (!RETRY_STATUSES.has(response.status) || attempt >= MAX_RETRIES) return response;
+
+    const retryAfter = Number(response.headers.get("retry-after"));
+    const delay =
+      Number.isFinite(retryAfter) && retryAfter > 0
+        ? Math.min(retryAfter * 1000, 10_000)
+        : 500 * 2 ** attempt + Math.random() * 250;
+    await new Promise((resolve) => setTimeout(resolve, delay));
+  }
+}
+
 // Core fetch - throws on error (for functions that require data)
 async function wordpressFetch<T>(
   path: string,
@@ -201,7 +223,7 @@ async function wordpressFetch<T>(
 
   const url = `${baseUrl}${path}${query ? `?${querystring.stringify(query, { sort: false })}` : ""}`;
 
-  const response = await fetch(url, {
+  const response = await fetchWithRetry(url, {
     headers: { "User-Agent": USER_AGENT },
     next: { tags, revalidate: CACHE_TTL },
   });
@@ -250,7 +272,7 @@ async function wordpressFetchAuthenticated<T>(
 
   const url = `${baseUrl}${path}${query ? `?${querystring.stringify(query, { sort: false })}` : ""}`;
 
-  const response = await fetch(url, {
+  const response = await fetchWithRetry(url, {
     headers: {
       "User-Agent": USER_AGENT,
       Authorization: `Basic ${Buffer.from(`${basicAuthUser}:${basicAuthPassword}`).toString("base64")}`,
@@ -285,7 +307,7 @@ async function wordpressFetchAuthenticatedPaginated<T>(
 
   const url = `${baseUrl}${path}${query ? `?${querystring.stringify(query, { sort: false })}` : ""}`;
 
-  const response = await fetch(url, {
+  const response = await fetchWithRetry(url, {
     headers: {
       "User-Agent": USER_AGENT,
       Authorization: `Basic ${Buffer.from(`${basicAuthUser}:${basicAuthPassword}`).toString("base64")}`,
@@ -343,7 +365,7 @@ async function wordpressFetchPaginated<T>(
 
   const url = `${baseUrl}${path}${query ? `?${querystring.stringify(query, { sort: false })}` : ""}`;
 
-  const response = await fetch(url, {
+  const response = await fetchWithRetry(url, {
     headers: { "User-Agent": USER_AGENT },
     next: { tags, revalidate: CACHE_TTL },
   });
