@@ -4,10 +4,75 @@
   "prune": false,
   "items": [
     {
+      "key": "le-thi-phuong-anh",
+      "title": "LÊ THỊ PHƯƠNG ANH",
+      "status": "publish",
+      "order": 1,
+      "fields": {
+        "name": "LÊ THỊ PHƯƠNG ANH",
+        "role_en": "Mentor",
+        "role_vi": "Mentor",
+        "role_zh": "Mentor",
+        "headline_en": "Supporting extracurricular profile development & personalizing the journey",
+        "headline_vi": "Đồng hành phát triển hồ sơ ngoại khóa & cá nhân hóa hành trình.",
+        "headline_zh": "陪伴发展课外活动履历并个性化申请旅程",
+        "short_bio_en": "An advisor who accompanies mentees in developing their extracurricular profiles, weaving personal experiences into a coherent and distinctive application story.",
+        "short_bio_vi": "Cố vấn đồng hành cùng mentee trong việc phát triển hồ sơ ngoại khóa, kết nối những trải nghiệm cá nhân thành một câu chuyện ứng tuyển mạch lạc và khác biệt.",
+        "short_bio_zh": "顾问陪伴学员发展课外活动履历，将个人经历串联成一个连贯而独特的申请故事。",
+        "achievements_en": "Master's in Tourism Management, graduated with Distinction from Sichuan University (GPA 4.0).\r\nBachelor's in International Communication at the Diplomatic Academy of Vietnam.\r\nIELTS 8.0.\r\nReceived a full Master's Scholarship at Sichuan University and admission to a Master's program in International Communication in Shanghai.\r\nTrainer and Leader of numerous international education, cultural exchange, and sustainable development projects.\r\nRepresented Vietnam in many academic and community programs in China, the Czech Republic, the United States, and Southeast Asia.",
+        "achievements_vi": "Thạc sĩ ngành Quản trị Du lịch tốt nghiệp loại Xuất sắc tại Đại học Tứ Xuyên (GPA 4.0).\r\nCử nhân ngành Truyền thông Quốc tế tại Học viện Ngoại giao.\r\nIELTS 8.0.\r\nNhận Học bổng toàn phần hệ Thạc sĩ tại Đại học Tứ Xuyên và chương trình Thạc sĩ ngành Truyền thông Quốc tế tại Thượng Hải.\r\nTrainer và Leader của nhiều dự án giáo dục, giao lưu văn hóa và phát triển bền vững quốc tế.\r\nĐại diện Việt Nam tham gia nhiều chương trình học thuật và cộng đồng tại Trung Quốc, Cộng hòa Séc, Hoa Kỳ và Đông Nam Á.",
+        "achievements_zh": "四川大学旅游管理硕士，以优异成绩毕业（GPA 4.0）。\r\n越南外交学院国际传播学士。\r\n雅思 8.0。\r\n获四川大学硕士全额奖学金及上海国际传播硕士项目录取。\r\n多个国际教育、文化交流与可持续发展项目的培训师与负责人。\r\n代表越南参加中国、捷克、美国及东南亚的多项学术与社区项目。"
+      }
+    },
+    {
+      "key": "chungbttk",
+      "title": "BÙI THỊ KIM CHUNG",
+      "status": "publish",
+      "order": 2,
+      "fields": {
+        "name": "Bùi Thị Kim Chung",
+        "role_en": "Founder & Lead mentor",
+        "role_vi": "Founder & Mentor chính",
+        "role_zh": "主导师",
+        "headline_en": "HSK 8 · IELTS 8.0",
+        "headline_vi": "HSK 8 · IELTS 8.0",
+        "headline_zh": "HSK 8 · IELTS 8.0",
+        "short_bio_en": "The mentor accompanies the mentee in building an academic strategy, optimizing their profile, and orienting a scholarship pathway suited to each individual's abilities and development goals.",
+        "short_bio_vi": "Mentor đồng hành cùng mentee trong việc xây dựng chiến lược học thuật, tối ưu hồ sơ và định hướng lộ trình học bổng phù hợp với năng lực, mục tiêu phát triển của từng cá nhân.",
+        "short_bio_zh": "导师陪伴学员制定学术策略、优化个人履历，并规划符合每个人能力与发展目标的奖学金路径。",
+        "quote_vi": "Hành trình học thuật không giới hạn",
+        "achievements_en": "PhD candidate in International Chinese Language Education under the full CIS Scholarship.\r\nMaster's in English Language Teaching at the University of Huddersfield (United Kingdom).\r\nHSK 8 & IELTS 8.0.\r\nReceived a Master's offer from Fudan University and a full Master's Scholarship from Soochow University.\r\nReceived a direct PhD offer from the Deputy Dean of the School of International Students — Nanjing University (2024).\r\nPresented research at numerous international academic conferences in the United Kingdom and China.",
+        "achievements_vi": "- NCS Tiến sĩ Giáo dục Hán ngữ Quốc tế — Học bổng toàn phần CIS\r\n- Nhận offer Tiến sĩ ĐH Nam Kinh (2024)\r\n- ThS Giảng dạy tiếng Anh — University of Huddersfield (Anh), loại Giỏi\r\n- Trúng tuyển ThS ĐH Phúc Đán & ĐH Tô Châu (HB toàn phần)\r\n- HB Odon Vallet · HB Bộ GD&ĐT\r\n- Báo cáo tại BAAL 2025, hội nghị Lan Châu 2025 & Cáp Nhĩ Tân 2024\r\n- Mentor & Youth Development Trainer (Erasmus+, Nepal)",
+        "achievements_zh": "CIS 全额奖学金国际汉语教育专业博士研究生。\r\n哈德斯菲尔德大学（英国）英语教学硕士。\r\nHSK 8 级 & 雅思 8.0。\r\n获复旦大学硕士录取及苏州大学硕士全额奖学金。\r\n获南京大学国际学生学院副院长直接颁发的博士录取（2024）。\r\n曾在英国及中国多个国际学术会议上作研究报告。"
+      }
+    },
+    {
+      "key": "li-jiapeng",
+      "title": "LI JIAPENG",
+      "status": "publish",
+      "order": 3,
+      "fields": {
+        "name": "LI JIAPENG",
+        "role_en": "Mentor",
+        "role_vi": "Mentor",
+        "role_zh": "Mentor",
+        "headline_en": "Supporting the development of research & STEM profiles",
+        "headline_vi": "GPA 81.88/100 · Tác giả The Computer Journal (2025)",
+        "headline_zh": "陪伴发展科研与 STEM 履历",
+        "full_bio_en": "An academic advisor who accompanies STEM mentees in orienting their research, developing their academic profiles, and preparing for international study environments in China and Hong Kong",
+        "full_bio_vi": "Cố vấn học thuật đồng hành cùng mentee khối STEM trong việc định hướng nghiên cứu, phát triển hồ sơ học thuật và chuẩn bị cho môi trường học tập quốc tế tại Trung Quốc và Hồng Kông.",
+        "full_bio_zh": "学术顾问，陪伴 STEM 学员进行科研定向、发展学术履历，并为中国大陆及香港的国际学习环境做好准备。",
+        "quote_vi": "Đồng hành phát triển hồ sơ nghiên cứu & STEM",
+        "achievements_en": "PhD candidate at City University of Hong Kong (Hong Kong SAR, China).\r\nMaster of Science in Robotics Engineering at The Chinese University of Hong Kong (CUHK).\r\nBachelor of Robotics Engineering at Harbin Institute of Technology (HIT) — a member of the C9 League.\r\nCo-author of an international publication in The Computer Journal (2025).\r\nLed and participated in numerous national-level research projects on AI, Robotics, and Computer Vision in China.\r\nRecipient of multiple national awards in Innovation and Student Mathematical Modeling.",
+        "achievements_vi": "Nghiên cứu sinh Tiến sĩ tại City University of Hong Kong (Hong Kong SAR, China).\r\nThạc sĩ Khoa học ngành Kỹ thuật Robot tại The Chinese University of Hong Kong (CUHK).\r\nCử nhân Kỹ thuật Robot tại Harbin Institute of Technology (HIT) - trường thuộc liên minh C9 League.\r\nĐồng tác giả công bố quốc tế trên The Computer Journal (2025).\r\nChủ trì và tham gia nhiều dự án nghiên cứu cấp Quốc gia về AI, Robotics và Computer Vision tại Trung Quốc.\r\nĐạt nhiều giải thưởng cấp Quốc gia về Đổi mới sáng tạo và Mô hình toán học sinh viên.",
+        "achievements_zh": "香港城市大学（中国香港特别行政区）博士研究生。\r\n香港中文大学（CUHK）机器人工程理学硕士。\r\n哈尔滨工业大学（HIT，C9 联盟高校）机器人工程学士。\r\n国际期刊《The Computer Journal》（2025）合著作者。\r\n主持并参与多项中国国家级 AI、机器人与计算机视觉研究项目。\r\n荣获多项国家级创新创业及大学生数学建模奖项。"
+      }
+    },
+    {
       "key": "tong-khai-nguyet",
       "title": "Tống Khải Nguyệt (宋凯月)",
       "status": "publish",
-      "order": 10,
+      "order": 4,
       "fields": {
         "role_vi": "Mentor · Đề cương nghiên cứu & Study Plan",
         "role_en": "Mentor · Research Proposal & Study Plan",
@@ -15,9 +80,10 @@
         "headline_vi": "NCS Tiến sĩ Ngôn ngữ học ứng dụng · CSC 2024 · Tác giả bài báo Q1/Q2",
         "headline_en": "PhD Candidate in Applied Linguistics · CSC 2024 · Q1/Q2 Journal Author",
         "headline_zh": "应用语言学博士研究生 · 2024年国家留学基金委奖学金 · Q1/Q2期刊作者",
-        "achievements_vi": "NCS Tiến sĩ Ngôn ngữ học nước ngoài & Ngôn ngữ học ứng dụng — Quảng Châu\nThS cùng chuyên ngành — Thượng Hải; CN Tiếng Anh Thương mại\nHB Chính phủ Trung Quốc (CSC) — NCS liên kết đào tạo tại Canada (2024)\nHB hạng Nhất bậc Tiến sĩ (2025); HB hạng Nhất & Sinh viên xuất sắc bậc ThS (2020–2021)\nTác giả chính bài báo Q1/Q2: Behavioral Sciences, Applied Cognitive Psychology (2026)\nHợp tác nghiên cứu cùng GS. Wang Min, Đại học Maryland (Hoa Kỳ)\nThành viên đề tài Quỹ Khoa học Xã hội Quốc gia Trung Quốc (2024)\nBáo cáo tại AALA 2026 (Ma Cao) và các hội nghị tại Lan Châu, Hàng Châu, Cáp Nhĩ Tân",
-        "achievements_en": "PhD candidate in Foreign Linguistics & Applied Linguistics — Guangzhou\nMaster's in the same field — Shanghai; Bachelor's in Business English\nChinese Government Scholarship (CSC) — joint PhD training in Canada (2024)\nFirst-class PhD scholarship (2025); first-class scholarship & Outstanding Student title, Master's (2020–2021)\nFirst author of Q1/Q2 papers: Behavioral Sciences, Applied Cognitive Psychology (2026)\nResearch collaboration with Prof. Wang Min, University of Maryland (USA)\nMember of a China National Social Science Fund project (2024)\nPresented at AALA 2026 (Macau) and conferences in Lanzhou, Hangzhou, Harbin",
-        "achievements_zh": "外国语言学及应用语言学博士研究生——广州\n同专业硕士——上海；商务英语本科\n国家留学基金委（CSC）资助——赴加拿大联合培养博士（2024）\n博士一等奖学金（2025）；硕士一等奖学金及优秀学生称号（2020–2021）\n第一作者发表Q1/Q2论文：Behavioral Sciences、Applied Cognitive Psychology（2026）\n与美国马里兰大学王敏教授开展合作研究\n国家社会科学基金项目成员（2024）\n在AALA 2026（澳门）及兰州、杭州、哈尔滨学术会议上作报告"
+        "achievements_vi": "NCS Tiến sĩ Ngôn ngữ học nước ngoài & Ngôn ngữ học ứng dụng — Quảng Châu\r\nThS cùng chuyên ngành — Thượng Hải; CN Tiếng Anh Thương mại\r\nHB Chính phủ Trung Quốc (CSC) — NCS liên kết đào tạo tại Canada (2024)\r\nHB hạng Nhất bậc Tiến sĩ (2025); HB hạng Nhất & Sinh viên xuất sắc bậc ThS (2020–2021)\r\nTác giả chính bài báo Q1/Q2: Behavioral Sciences, Applied Cognitive Psychology (2026)\r\nHợp tác nghiên cứu cùng GS. Wang Min, Đại học Maryland (Hoa Kỳ)\r\nThành viên đề tài Quỹ Khoa học Xã hội Quốc gia Trung Quốc (2024)\r\nBáo cáo tại AALA 2026 (Ma Cao) và các hội nghị tại Lan Châu, Hàng Châu, Cáp Nhĩ Tân",
+        "achievements_en": "PhD candidate in Foreign Linguistics & Applied Linguistics — Guangzhou\r\nMaster's in the same field — Shanghai; Bachelor's in Business English\r\nChinese Government Scholarship (CSC) — joint PhD training in Canada (2024)\r\nFirst-class PhD scholarship (2025); first-class scholarship & Outstanding Student title, Master's (2020–2021)\r\nFirst author of Q1/Q2 papers: Behavioral Sciences, Applied Cognitive Psychology (2026)\r\nResearch collaboration with Prof. Wang Min, University of Maryland (USA)\r\nMember of a China National Social Science Fund project (2024)\r\nPresented at AALA 2026 (Macau) and conferences in Lanzhou, Hangzhou, Harbin",
+        "achievements_zh": "外国语言学及应用语言学博士研究生——广州\r\n同专业硕士——上海；商务英语本科\r\n国家留学基金委（CSC）资助——赴加拿大联合培养博士（2024）\r\n博士一等奖学金（2025）；硕士一等奖学金及优秀学生称号（2020–2021）\r\n第一作者发表Q1/Q2论文：Behavioral Sciences、Applied Cognitive Psychology（2026）\r\n与美国马里兰大学王敏教授开展合作研究\r\n国家社会科学基金项目成员（2024）\r\n在AALA 2026（澳门）及兰州、杭州、哈尔滨学术会议上作报告",
+        "name": "TỐNG KHẢI NGUYỆT"
       }
     }
   ]
