@@ -1,0 +1,24 @@
+{
+  "post_type": "mentor",
+  "adopt": true,
+  "prune": false,
+  "items": [
+    {
+      "key": "tong-khai-nguyet",
+      "title": "Tống Khải Nguyệt (宋凯月)",
+      "status": "publish",
+      "order": 10,
+      "fields": {
+        "role_vi": "Mentor · Đề cương nghiên cứu & Study Plan",
+        "role_en": "Mentor · Research Proposal & Study Plan",
+        "role_zh": "导师 · 研究计划与学习计划",
+        "headline_vi": "NCS Tiến sĩ Ngôn ngữ học ứng dụng · CSC 2024 · Tác giả bài báo Q1/Q2",
+        "headline_en": "PhD Candidate in Applied Linguistics · CSC 2024 · Q1/Q2 Journal Author",
+        "headline_zh": "应用语言学博士研究生 · 2024年国家留学基金委奖学金 · Q1/Q2期刊作者",
+        "achievements_vi": "NCS Tiến sĩ Ngôn ngữ học nước ngoài & Ngôn ngữ học ứng dụng — Quảng Châu\nThS cùng chuyên ngành — Thượng Hải; CN Tiếng Anh Thương mại\nHB Chính phủ Trung Quốc (CSC) — NCS liên kết đào tạo tại Canada (2024)\nHB hạng Nhất bậc Tiến sĩ (2025); HB hạng Nhất & Sinh viên xuất sắc bậc ThS (2020–2021)\nTác giả chính bài báo Q1/Q2: Behavioral Sciences, Applied Cognitive Psychology (2026)\nHợp tác nghiên cứu cùng GS. Wang Min, Đại học Maryland (Hoa Kỳ)\nThành viên đề tài Quỹ Khoa học Xã hội Quốc gia Trung Quốc (2024)\nBáo cáo tại AALA 2026 (Ma Cao) và các hội nghị tại Lan Châu, Hàng Châu, Cáp Nhĩ Tân",
+        "achievements_en": "PhD candidate in Foreign Linguistics & Applied Linguistics — Guangzhou\nMaster's in the same field — Shanghai; Bachelor's in Business English\nChinese Government Scholarship (CSC) — joint PhD training in Canada (2024)\nFirst-class PhD scholarship (2025); first-class scholarship & Outstanding Student title, Master's (2020–2021)\nFirst author of Q1/Q2 papers: Behavioral Sciences, Applied Cognitive Psychology (2026)\nResearch collaboration with Prof. Wang Min, University of Maryland (USA)\nMember of a China National Social Science Fund project (2024)\nPresented at AALA 2026 (Macau) and conferences in Lanzhou, Hangzhou, Harbin",
+        "achievements_zh": "外国语言学及应用语言学博士研究生——广州\n同专业硕士——上海；商务英语本科\n国家留学基金委（CSC）资助——赴加拿大联合培养博士（2024）\n博士一等奖学金（2025）；硕士一等奖学金及优秀学生称号（2020–2021）\n第一作者发表Q1/Q2论文：Behavioral Sciences、Applied Cognitive Psychology（2026）\n与美国马里兰大学王敏教授开展合作研究\n国家社会科学基金项目成员（2024）\n在AALA 2026（澳门）及兰州、杭州、哈尔滨学术会议上作报告"
+      }
+    }
+  ]
+}
