@@ -807,8 +807,10 @@ export async function getPostsPaginatedByLocale({
 export async function getAllPostSlugsForLocale(
   locale: string
 ): Promise<{ slug: string; locale: string }[]> {
-  const posts = await wordpressFetch<Post[]>(
+  // Graceful for the same reason as getAllPageSlugsForLocale (used by generateStaticParams).
+  const posts = await wordpressFetchGraceful<Post[]>(
     "/wp-json/wp/v2/posts",
+    [],
     { lang: locale, per_page: 100 },
     ['wordpress', 'posts', `posts-${locale}`]
   );
@@ -818,8 +820,11 @@ export async function getAllPostSlugsForLocale(
 export async function getAllPageSlugsForLocale(
   locale: string
 ): Promise<{ slug: string; locale: string }[]> {
-  const pages = await wordpressFetch<Page[]>(
+  // Graceful: used by generateStaticParams, so a WordPress that is down or unreachable at build time
+  // must give no pre-rendered pages (they render on demand) instead of failing the whole build.
+  const pages = await wordpressFetchGraceful<Page[]>(
     "/wp-json/wp/v2/pages",
+    [],
     { lang: locale, per_page: 100 },
     ['wordpress', 'pages', `pages-${locale}`]
   );
