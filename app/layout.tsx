@@ -6,6 +6,11 @@ export const metadata: Metadata = {
   title: 'ChinaHack',
   description: 'Mentorship for Chinese Scholarships',
   metadataBase: new URL(siteConfig.site_domain),
+  icons: {
+    icon: [{ url: '/chinahack/logo.png', type: 'image/png' }],
+    shortcut: '/chinahack/logo.png',
+    apple: '/chinahack/logo.png',
+  },
 };
 
 export const viewport: Viewport = {
