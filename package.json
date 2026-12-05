@@ -7,6 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
+    "gen:landing-types": "node --experimental-strip-types scripts/gen-landing-types.mts",
     "test": "vitest run",
     "test:watch": "vitest"
   },
