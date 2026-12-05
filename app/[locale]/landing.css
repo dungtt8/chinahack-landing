@@ -170,8 +170,29 @@ p { margin: 0 0 1em; }
 .mentor-card.featured .role { color: var(--gold); }
 .mentor-card.featured .creds { color: var(--gold); }
 .mentor-card.featured ul { color: #ddd3fa; }
-.mentor-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
-.mentor-grid .featured { grid-row: span 2; }
+.mentor-stack { display: grid; gap: 22px; }
+/* Lead mentor spans the full width: large photo on the left, identity + achievements on the right. */
+.mentor-stack > .featured { padding: 36px; }
+.mentor-stack > .featured .mentor { grid-template-columns: minmax(240px, 340px) 1fr; gap: 44px; align-items: center; }
+.mentor-stack > .featured .mentor img { width: 100%; height: auto; aspect-ratio: 3 / 4; border-radius: 20px; box-shadow: 0 18px 40px rgba(0,0,0,.28); }
+.mentor-stack > .featured h3 { font-size: clamp(1.6rem, 2.4vw, 2.1rem); }
+.mentor-stack > .featured .creds { font-size: 1rem; }
+.mentor-stack > .featured .motto { font-style: italic; margin: 0 0 16px; }
+.mentor-stack > .featured ul { font-size: .95rem; }
+.mentor-stack > .featured ul li { margin: 5px 0; }
+/* Other mentors: wrapped row, the last (partial) row is centred. */
+.mentor-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 22px; }
+.mentor-grid > .mentor-card { flex: 0 1 calc((100% - 44px) / 3); }
+.mentor-card:not(.featured) .mentor { grid-template-columns: 1fr; gap: 14px; }
+/* Carousel for many mentors. */
+.mentor-carousel { position: relative; }
+.mentor-track { display: flex; gap: 22px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 2px 8px; scrollbar-width: none; align-items: stretch; }
+.mentor-track::-webkit-scrollbar { display: none; }
+.mentor-track > .mentor-card { flex: 0 0 calc((100% - 44px) / 3); scroll-snap-align: start; }
+.mentor-carousel-nav { display: flex; justify-content: center; gap: 12px; margin-top: 16px; }
+.mentor-carousel-nav button { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: #fff; color: var(--purple-600); font-size: 1.1rem; cursor: pointer; transition: background .2s, opacity .2s; }
+.mentor-carousel-nav button:hover:not(:disabled) { background: var(--lilac-100); }
+.mentor-carousel-nav button:disabled { opacity: .35; cursor: default; }
 .support-band { margin-top: 26px; padding: 22px 26px; border-radius: var(--radius); background: var(--lilac-100); display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
 .support-band b { display: block; color: var(--purple-800); }
 .support-band span { font-size: .9rem; color: var(--muted); }
@@ -324,8 +345,9 @@ p { margin: 0 0 1em; }
   .stat:nth-child(2) { border-right: 0; }
   .stat:nth-child(-n+2) { border-bottom: 1px solid rgba(255,255,255,.14); }
   .grid-3, .process, .pkg-grid, .testimonials, .tools-grid, .factors { grid-template-columns: 1fr 1fr; }
-  .mv-grid, .lanes, .mentor-grid, .grid-2 { grid-template-columns: 1fr; }
-  .mentor-grid .featured { grid-row: auto; }
+  .mv-grid, .lanes, .grid-2 { grid-template-columns: 1fr; }
+  .mentor-grid > .mentor-card { flex-basis: calc((100% - 22px) / 2); }
+  .mentor-track > .mentor-card { flex-basis: calc((100% - 22px) / 2); }
   .support-band { grid-template-columns: 1fr; }
   .pkg.top { transform: none; }
   .about-media .quote { right: 10px; }
@@ -335,8 +357,13 @@ p { margin: 0 0 1em; }
   .grid-3, .grid-4, .process, .pkg-grid, .testimonials, .tools-grid, .factors, .form-row, .stations { grid-template-columns: 1fr; }
   .gallery { grid-template-columns: 1fr 1fr; gap: 10px; }
   .footer-grid { grid-template-columns: 1fr; }
-  .mentor { grid-template-columns: 90px 1fr; }
+  .mentor-grid > .mentor-card { flex-basis: 100%; }
+  .mentor-track > .mentor-card { flex-basis: 86%; }
+  .mentor, .mentor-card:not(.featured) .mentor { grid-template-columns: 90px 1fr; gap: 16px; }
   .mentor img { width: 90px; height: 112px; }
+  .mentor-stack > .featured { padding: 24px; }
+  .mentor-stack > .featured .mentor { grid-template-columns: 1fr; gap: 22px; }
+  .mentor-stack > .featured .mentor img { width: 100%; max-width: 280px; height: auto; margin: 0 auto; }
   .stat { padding: 20px 18px; }
   .stat .num { font-size: 1.9rem; }
   .form { padding: 22px; }

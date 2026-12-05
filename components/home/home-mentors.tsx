@@ -3,6 +3,7 @@ import type { LandingCopy } from "@/lib/home/landing-copy";
 import type { MentorItem } from "@/lib/home/types";
 import { extractLocalized } from "@/lib/home/localized";
 import { HOME_IMG, normalizeName, splitLines } from "./utils";
+import { MentorCarousel } from "./mentor-carousel";
 
 interface MentorView {
   avatar?: string; // remote image from WordPress
@@ -46,9 +47,44 @@ function toViews(mentors: MentorItem[], locale: string): MentorView[] {
     .sort((a, b) => Number(isLead(b.role)) - Number(isLead(a.role)));
 }
 
+/** Above this many non-lead mentors the row becomes a carousel instead of a wrapped grid. */
+const CAROUSEL_THRESHOLD = 6;
+
+const NAV_LABELS: Record<string, { prev: string; next: string }> = {
+  vi: { prev: "Mentor trước", next: "Mentor tiếp theo" },
+  en: { prev: "Previous mentor", next: "Next mentor" },
+  zh: { prev: "上一位导师", next: "下一位导师" },
+};
+
+function MentorCard({ m, featured, reveal }: { m: MentorView; featured: boolean; reveal: boolean }) {
+  const className = ["card", "mentor-card", reveal ? "reveal" : "", featured ? "featured" : ""].filter(Boolean).join(" ");
+  return (
+    <article className={className}>
+      <div className="mentor">
+        <Image
+          src={m.avatar ?? `${HOME_IMG}/mentors/${m.img}`}
+          alt={m.name}
+          width={featured ? 360 : m.w}
+          height={featured ? 468 : m.h}
+          unoptimized={Boolean(m.avatar)}
+        />
+        <div>
+          <div className="role">{m.role}</div>
+          <h3>{m.name}</h3>
+          <div className="creds">{m.creds}</div>
+          {featured && m.motto ? <p className="motto">{m.motto}</p> : null}
+          <ul>{m.items.map((it) => <li key={it}>{it}</li>)}</ul>
+        </div>
+      </div>
+    </article>
+  );
+}
+
 export function HomeMentors({ copy, mentors, locale }: HomeMentorsProps) {
   const fromWp = toViews(mentors, locale);
   const list: MentorView[] = fromWp.length > 0 ? fromWp : copy.fallback;
+  const [lead, ...rest] = list;
+  const nav = NAV_LABELS[locale] ?? NAV_LABELS.vi;
 
   return (
     <section className="section" id="mentor">
@@ -60,31 +96,20 @@ export function HomeMentors({ copy, mentors, locale }: HomeMentorsProps) {
           <h2>{copy.heading}</h2>
           <p className="lead">{copy.lead}</p>
         </div>
-        <div className="mentor-grid">
-          {list.map((m, i) => (
-            <article className={`card mentor-card reveal${i === 0 ? " featured" : ""}`} key={m.name}>
-              <div className="mentor">
-                <Image
-                  src={m.avatar ?? `${HOME_IMG}/mentors/${m.img}`}
-                  alt={m.name}
-                  width={m.w}
-                  height={m.h}
-                  unoptimized={Boolean(m.avatar)}
-                />
-                <div>
-                  <div className="role">{m.role}</div>
-                  <h3>{m.name}</h3>
-                  <div className="creds">{m.creds}</div>
-                  {i === 0 ? (
-                    m.motto ? <p style={{ fontStyle: "italic", margin: 0 }}>{m.motto}</p> : null
-                  ) : (
-                    <ul>{m.items.map((it) => <li key={it}>{it}</li>)}</ul>
-                  )}
-                </div>
-              </div>
-              {i === 0 && <ul style={{ marginTop: 18 }}>{m.items.map((it) => <li key={it}>{it}</li>)}</ul>}
-            </article>
-          ))}
+        <div className="mentor-stack">
+          {lead && <MentorCard m={lead} featured reveal />}
+          {rest.length > CAROUSEL_THRESHOLD ? (
+            // Cards inside the scroller skip `.reveal`: off-screen ones would never intersect and stay hidden.
+            <div className="reveal">
+              <MentorCarousel prevLabel={nav.prev} nextLabel={nav.next}>
+                {rest.map((m) => <MentorCard m={m} featured={false} reveal={false} key={m.name} />)}
+              </MentorCarousel>
+            </div>
+          ) : rest.length > 0 ? (
+            <div className="mentor-grid">
+              {rest.map((m) => <MentorCard m={m} featured={false} reveal key={m.name} />)}
+            </div>
+          ) : null}
         </div>
         <div className="support-band reveal">
           {copy.support.map((s) => (
