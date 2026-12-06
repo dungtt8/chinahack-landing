@@ -54,7 +54,8 @@ services:
            (next-revalidate, wp-jamstack-deployments); this keeps the copy from triggering them. */
         if ('${BLOCK_OUTBOUND_HTTP:-0}' === '1') {
           define('WP_HTTP_BLOCK_EXTERNAL', true);
-          define('WP_ACCESSIBLE_HOSTS', 'api.wordpress.org,*.wordpress.org,downloads.wordpress.org');
+          /* portal.gb.edu.vn: lead push (portal-leads.php), so the portal is the one external host allowed. */
+          define('WP_ACCESSIBLE_HOSTS', 'api.wordpress.org,*.wordpress.org,downloads.wordpress.org,portal.gb.edu.vn');
         }
         /* --- Security hardening --- */
         define('DISALLOW_FILE_EDIT', true);
