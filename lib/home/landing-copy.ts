@@ -50,7 +50,7 @@ export function getLandingCopy(locale: string): LandingCopy {
 
 export const GALLERY_FILES = [
   "thanh-nhan.jpg", "quynh-phuong.jpg", "my-linh.jpg", "thu-trang.jpg",
-  "story-8.jpg", "story-9.jpg", "story-10.jpg", "story-11.jpg", "story-12.jpg", "story-13.jpg", "story-14.jpg", "story-15.jpg",
+  "story-8.jpg", "story-9.jpg", "story-10.jpg", "story-11.jpg", "story-12.jpg", "story-13.jpg", "story-14.jpg", "story-15.jpg", "story-16.jpg", "story-17.jpg", "story-18.jpg",
 ];
 
 /* ------------------------------------------------------------------------------------------
