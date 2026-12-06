@@ -9,8 +9,16 @@ export async function POST(request: NextRequest) {
   }
 
   try {
-    const body = await request.json();
-    const { id, type, lang } = body;
+    // Tolerate empty / non-JSON bodies (e.g. the plugin's "Send Test Request"):
+    // fall back to a full revalidation instead of failing with a 500.
+    let body: { id?: number | string; type?: string; lang?: string } = {};
+    try {
+      const parsed = JSON.parse(await request.text());
+      if (parsed && typeof parsed === 'object') body = parsed;
+    } catch {
+      // keep empty body
+    }
+    const { id, lang } = body;
 
     // Shared tag used by virtually every WordPress fetch (mentors, why-choose
     // items, universities, success stories, categories, tags, authors, etc.)
