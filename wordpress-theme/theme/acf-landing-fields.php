@@ -4,6 +4,8 @@
  *   - success-story: nothing to add; acf-json/group_success_stories.json already has student_name, avatar,
  *                    quote_{vi,en,zh} and outcome_{vi,en,zh}
  *   - university    : name_{en,zh} (name and logo come from acf-json/group_universities.json)
+ *   - lead          : level, intake, question (the form answers the portal needs; email, phone and gpa=language
+ *                     level already come from acf-json/group_leads.json)
  *   - story-image   : image, alt_{vi,en,zh}  (photos in the "Kết quả học viên" gallery)
  *   - landing_section : copy_all, copy_{vi,en,zh}  (JSON text for the homepage sections)
  *
@@ -70,4 +72,18 @@ acf_add_local_field_group([
         $ch_text('field_lsi_alt_zh', 'Alt text (Chinese)', 'alt_zh', 'Optional. Shown on /zh.'),
     ],
     'location'     => [[['param' => 'post_type', 'operator' => '==', 'value' => 'story-image']]],
+]);
+
+// Answers of the consultation form that were previously squeezed into the post body. The portal needs
+// them separately (see portal-leads.php).
+acf_add_local_field_group([
+    'key'          => 'group_landing_lead_extra',
+    'title'        => 'Lead (form answers)',
+    'show_in_rest' => 1,
+    'fields'       => [
+        $ch_text('field_ll_level', 'Study level', 'level', 'Level the learner is interested in. Required by the portal.'),
+        $ch_text('field_ll_intake', 'Intake', 'intake', 'Expected intake, e.g. "Tháng 9/2027".'),
+        $ch_text('field_ll_question', 'Question', 'question', 'What the learner wants to ask.', 'textarea', ['rows' => 4, 'new_lines' => '']),
+    ],
+    'location'     => [[['param' => 'post_type', 'operator' => '==', 'value' => 'lead']]],
 ]);

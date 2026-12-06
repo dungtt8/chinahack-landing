@@ -29,6 +29,9 @@ services:
       WP_THEME_SLUG: ${WP_THEME_SLUG:-nextjs-headless}
       NEXTJS_URL: ${NEXTJS_URL:-}
       WORDPRESS_WEBHOOK_SECRET: ${WORDPRESS_WEBHOOK_SECRET:-}
+      # Leads are pushed to the portal by the theme (portal-leads.php); nothing is sent without the key.
+      LEAD_INGEST_KEY: ${LEAD_INGEST_KEY:-}
+      PORTAL_LEAD_URL: ${PORTAL_LEAD_URL:-}
       # Optional: set the 8 WORDPRESS_*_KEY / *_SALT values in .env to keep users logged in across the switch.
       WORDPRESS_AUTH_KEY: ${WORDPRESS_AUTH_KEY:-}
       WORDPRESS_SECURE_AUTH_KEY: ${WORDPRESS_SECURE_AUTH_KEY:-}

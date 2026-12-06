@@ -108,6 +108,9 @@ add_action('acf/init', function () {
     require_once __DIR__ . '/acf-landing-fields.php';
 });
 
+// Send every lead to the portal (needs LEAD_INGEST_KEY in the environment)
+require_once __DIR__ . '/portal-leads.php';
+
 // Expose ACF fields to REST API
 add_filter('acf/settings/rest_api_enabled', '__return_true');
 

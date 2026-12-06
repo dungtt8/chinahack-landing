@@ -92,9 +92,10 @@ Local copy of craft-ds (v0.3.2) providing layout primitives:
 WORDPRESS_URL="https://example.com"      # Full WordPress URL
 WORDPRESS_HOSTNAME="example.com"          # For Next.js image optimization
 WORDPRESS_WEBHOOK_SECRET="secret-key"     # Webhook validation
-LEAD_INGEST_KEY="..."                     # Sent as X-Lead-Key when /api/lead pushes leads to the portal (server only)
-PORTAL_LEAD_URL="https://portal.gb.edu.vn/api/v1/leads"  # Optional, this is the default
 ```
+
+Leads reach the portal from WordPress, not Next.js: `wordpress-theme/theme/portal-leads.php` pushes each `lead`
+post, configured by `LEAD_INGEST_KEY` / `PORTAL_LEAD_URL` in `deploy/wp-landing/.env` (not a Vercel variable).
 
 ## Key Dependencies
 - Next.js 16 with React 19
