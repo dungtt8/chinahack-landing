@@ -3,16 +3,15 @@ import type { UniversityLogo } from "@/lib/home/types";
 
 interface HomeUniversitiesProps {
   copy: LandingCopy["universities"];
-  /** Universities from WordPress; the bundled list is used when this is empty. */
+  /** Universities from WordPress. */
   universities: UniversityLogo[];
   locale: string;
 }
 
 export function HomeUniversities({ copy, universities, locale }: HomeUniversitiesProps) {
-  const fromWp = universities
+  const names = universities
     .map((u) => u.names?.[locale as "vi" | "en" | "zh"] || u.name)
     .filter(Boolean);
-  const names = fromWp.length > 0 ? fromWp : copy.fallback;
 
   return (
     <section className="section section--tint">

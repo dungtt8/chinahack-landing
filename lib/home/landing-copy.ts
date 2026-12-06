@@ -4,13 +4,12 @@
 // The text lives in ONE place: deploy/wp-landing/wp/content/landing-sections.json (the same content
 // that is synced to WordPress as `landing_section` posts). It is bundled here as the default, and the
 // copy fetched from WordPress is merged on top (see mergeLandingCopy). Only the "empty collection"
-// fallbacks (mentors, testimonials, universities) are kept in landing-fallbacks.ts.
+// mentors, testimonials, universities and gallery photos have no bundled copy: they come from WordPress only.
 //
 // The `LandingCopy` type is generated from that data: run `pnpm gen:landing-types` after adding or
-// removing a key in landing-sections.json or landing-fallbacks.ts.
+// removing a key in landing-sections.json.
 import type { Locale } from "@/lib/i18n";
 import sectionsFile from "@/deploy/wp-landing/wp/content/landing-sections.json";
-import { landingFallbacks } from "./landing-fallbacks";
 import type { LandingCopy } from "./landing-copy.types";
 
 export type { LandingCopy };
@@ -32,9 +31,6 @@ function buildCopy(locale: Locale): LandingCopy {
     // copy_all is language-independent (e.g. the "site" section), copy_<locale> goes on top.
     out[item.key] = { ...asObject(fields.copy_all), ...asObject(fields[`copy_${locale}`]) };
   }
-  for (const [key, value] of Object.entries(landingFallbacks[locale])) {
-    out[key] = { ...(out[key] as object), ...value };
-  }
   return out as unknown as LandingCopy;
 }
 
@@ -47,11 +43,6 @@ export const landingCopy: Record<Locale, LandingCopy> = {
 export function getLandingCopy(locale: string): LandingCopy {
   return landingCopy[(locale in landingCopy ? locale : "vi") as Locale];
 }
-
-export const GALLERY_FILES = [
-  "thanh-nhan.jpg", "quynh-phuong.jpg", "my-linh.jpg", "thu-trang.jpg",
-  "story-8.jpg", "story-9.jpg", "story-10.jpg", "story-11.jpg", "story-12.jpg", "story-13.jpg", "story-14.jpg", "story-15.jpg", "story-16.jpg", "story-17.jpg", "story-18.jpg",
-];
 
 /* ------------------------------------------------------------------------------------------
  * WordPress overrides. Sections live in the `landing_section` post type; each post's slug is the

@@ -2,12 +2,11 @@ import Image from "next/image";
 import type { LandingCopy } from "@/lib/home/landing-copy";
 import type { MentorItem } from "@/lib/home/types";
 import { extractLocalized } from "@/lib/home/localized";
-import { HOME_IMG, normalizeName, splitLines } from "./utils";
+import { normalizeName, splitLines } from "./utils";
 import { MentorCarousel } from "./mentor-carousel";
 
 interface MentorView {
-  avatar?: string; // remote image from WordPress
-  img?: string; // bundled fallback image
+  avatar: string; // image from WordPress
   w: number;
   h: number;
   name: string;
@@ -19,7 +18,7 @@ interface MentorView {
 
 interface HomeMentorsProps {
   copy: LandingCopy["mentors"];
-  /** Mentors from WordPress; the bundled copy is used when this is empty. */
+  /** Mentors from WordPress. */
   mentors: MentorItem[];
   locale: string;
 }
@@ -29,7 +28,7 @@ const isLead = (role: string) => /chính|founder|lead|首席|创始/i.test(role)
 function toViews(mentors: MentorItem[], locale: string): MentorView[] {
   return mentors
     .map((m): MentorView => ({
-      avatar: m.avatar || undefined,
+      avatar: m.avatar,
       w: 208,
       h: 270,
       name: normalizeName(extractLocalized(m.name, locale), locale),
@@ -62,11 +61,11 @@ function MentorCard({ m, featured, reveal }: { m: MentorView; featured: boolean;
     <article className={className}>
       <div className="mentor">
         <Image
-          src={m.avatar ?? `${HOME_IMG}/mentors/${m.img}`}
+          src={m.avatar}
           alt={m.name}
           width={featured ? 360 : m.w}
           height={featured ? 468 : m.h}
-          unoptimized={Boolean(m.avatar)}
+          unoptimized
         />
         <div>
           <div className="role">{m.role}</div>
@@ -81,9 +80,7 @@ function MentorCard({ m, featured, reveal }: { m: MentorView; featured: boolean;
 }
 
 export function HomeMentors({ copy, mentors, locale }: HomeMentorsProps) {
-  const fromWp = toViews(mentors, locale);
-  const list: MentorView[] = fromWp.length > 0 ? fromWp : copy.fallback;
-  const [lead, ...rest] = list;
+  const [lead, ...rest] = toViews(mentors, locale);
   const nav = NAV_LABELS[locale] ?? NAV_LABELS.vi;
 
   return (
